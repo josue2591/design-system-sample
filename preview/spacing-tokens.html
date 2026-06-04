@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Spacing · Scale — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; max-width: 900px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    .row { display: grid; grid-template-columns: 160px 1fr auto; gap: 16px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--divider-faint); }
+    .name { font-family: var(--font-mono); font-size: 13px; color: var(--fg-strong); }
+    .bar { background: var(--naswa-link-blue); height: 12px; border-radius: 2px; }
+    .val { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <h1>Spacing · Scale</h1>
+  <p class="lede">4px base unit. Use named tokens; never hand-spec margins. Section gaps default to <code>--space-12</code> (48px); tile padding to <code>--space-6</code> (24px); form field gap to <code>--space-4</code> (16px).</p>
+
+  <div class="row"><div class="name">--space-1</div><div><div class="bar" style="width: 4px;"></div></div><div class="val">4px</div></div>
+  <div class="row"><div class="name">--space-2</div><div><div class="bar" style="width: 8px;"></div></div><div class="val">8px</div></div>
+  <div class="row"><div class="name">--space-3</div><div><div class="bar" style="width: 12px;"></div></div><div class="val">12px</div></div>
+  <div class="row"><div class="name">--space-4</div><div><div class="bar" style="width: 16px;"></div></div><div class="val">16px</div></div>
+  <div class="row"><div class="name">--space-5</div><div><div class="bar" style="width: 20px;"></div></div><div class="val">20px</div></div>
+  <div class="row"><div class="name">--space-6</div><div><div class="bar" style="width: 24px;"></div></div><div class="val">24px</div></div>
+  <div class="row"><div class="name">--space-8</div><div><div class="bar" style="width: 32px;"></div></div><div class="val">32px</div></div>
+  <div class="row"><div class="name">--space-10</div><div><div class="bar" style="width: 40px;"></div></div><div class="val">40px</div></div>
+  <div class="row"><div class="name">--space-12</div><div><div class="bar" style="width: 48px;"></div></div><div class="val">48px</div></div>
+  <div class="row"><div class="name">--space-16</div><div><div class="bar" style="width: 64px;"></div></div><div class="val">64px</div></div>
+  <div class="row"><div class="name">--space-20</div><div><div class="bar" style="width: 80px;"></div></div><div class="val">80px</div></div>
+  <div class="row"><div class="name">--space-24</div><div><div class="bar" style="width: 96px;"></div></div><div class="val">96px</div></div>
+
+  <h2 style="margin-top: 40px;">Density rhythm</h2>
+  <p>Member content (Library / Learning / Integrity Center): section gap <code>--space-12</code>, paragraph leading <code>--leading-body 1.55</code>.</p>
+  <p>Operational tables (Events Calendar, Letters &amp; Testimony list): row pad <code>--space-2</code>, cell pad <code>--space-1</code>.</p>
+  <p>Footer band: top pad <code>--space-20 80px</code>.</p>
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Components — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  /* ===== Component primitives (mirror colors_and_type.css) ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: var(--naswa-space-2);
+    padding: 10px 18px;
+    font-family: var(--naswa-font-body);
+    font-size: var(--naswa-fs-sm);
+    font-weight: var(--naswa-fw-medium);
+    border-radius: var(--naswa-radius-sm);
+    border: var(--naswa-bw-rule) solid transparent;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background var(--naswa-duration-base) var(--naswa-ease-standard), color var(--naswa-duration-base) var(--naswa-ease-standard), border-color var(--naswa-duration-base) var(--naswa-ease-standard);
+  }
+  .btn:disabled { opacity: var(--naswa-opacity-disabled); cursor: not-allowed; }
+  .btn--primary { background: var(--naswa-cta-blue); color: var(--naswa-on-navy); border-color: var(--naswa-cta-blue); }
+  .btn--primary:hover:not(:disabled) { background: var(--naswa-cta-blue-hover); border-color: var(--naswa-cta-blue-hover); }
+  .btn--primary:active:not(:disabled) { background: var(--naswa-navy-deep); border-color: var(--naswa-navy-deep); }
+  .btn--outline { background: transparent; color: var(--naswa-cta-blue); border-color: var(--naswa-cta-blue); }
+  .btn--outline:hover:not(:disabled) { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); }
+  .btn--outline:active:not(:disabled) { background: color-mix(in srgb, var(--naswa-cta-blue) 14%, transparent); }
+  .btn--danger { background: var(--naswa-red); color: var(--naswa-on-red); border-color: var(--naswa-red); }
+  .btn--danger:hover:not(:disabled) { background: var(--naswa-red-deep); border-color: var(--naswa-red-deep); }
+  .btn--ghost { background: transparent; color: var(--naswa-navy-ink); border-color: var(--naswa-border); }
+  .btn--ghost:hover:not(:disabled) { background: var(--naswa-surface-tint); }
+  .btn--pill { border-radius: var(--naswa-radius-pill); text-transform: uppercase; font-size: var(--naswa-fs-xs); letter-spacing: var(--naswa-tracking-nav); font-weight: var(--naswa-fw-bold); padding: 8px 16px; }
+
+  /* Fields */
+  .field { display: flex; flex-direction: column; gap: var(--naswa-space-1); margin-bottom: var(--naswa-space-3); max-width: 360px; }
+  .field__label { font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); }
+  .field__label .req { color: var(--naswa-red); margin-left: 2px; }
+  .field__hint { font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+  .field__input, .field__select, .field__textarea {
+    font-family: var(--naswa-font-body);
+    font-size: var(--naswa-fs-base);
+    padding: 10px 12px;
+    border: var(--naswa-bw-hair) solid var(--naswa-border);
+    border-radius: var(--naswa-radius-xs);
+    background: var(--naswa-surface);
+    color: var(--naswa-fg);
+    transition: border-color var(--naswa-duration-base) var(--naswa-ease-standard), box-shadow var(--naswa-duration-base) var(--naswa-ease-standard);
+  }
+  .field__input:focus, .field__select:focus, .field__textarea:focus {
+    outline: none;
+    border-color: var(--naswa-link-blue);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--naswa-link-blue) 18%, transparent);
+  }
+  .field__input:disabled { background: var(--naswa-surface-tint); color: var(--naswa-muted); cursor: not-allowed; }
+  .field--error .field__input { border-color: var(--naswa-red); }
+  .field--error .field__hint { color: var(--naswa-red); font-weight: var(--naswa-fw-bold); }
+  .field__textarea { min-height: 92px; resize: vertical; }
+
+  /* Cards / tiles */
+  .tile { background: var(--naswa-surface-card); padding: var(--naswa-space-6); display: flex; flex-direction: column; gap: var(--naswa-space-3); border-radius: var(--naswa-radius-xs); }
+  .tile__eyebrow { font-size: var(--naswa-fs-xs); font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: var(--naswa-tracking-eyebrow); color: var(--naswa-red-rule); }
+  .tile__title { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); }
+  .tile__body { color: var(--naswa-fg); font-size: var(--naswa-fs-sm); flex: 1; }
+
+  .program-tile { background: var(--naswa-surface); border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-5); display: flex; flex-direction: column; gap: var(--naswa-space-3); }
+  .program-tile__icon { width: 48px; height: 48px; background: var(--naswa-navy); display: grid; place-items: center; color: var(--naswa-on-navy); }
+  .program-tile__icon--red { background: var(--naswa-red); }
+  .program-tile__name { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); line-height: var(--naswa-leading-snug); }
+  .program-tile__desc { color: var(--naswa-muted); font-size: var(--naswa-fs-sm); }
+
+  /* Alerts */
+  .alert { border-left: 4px solid var(--naswa-link-blue); background: var(--naswa-surface); border: var(--naswa-bw-hair) solid var(--naswa-border); border-left-width: 4px; padding: var(--naswa-space-4) var(--naswa-space-5); display: grid; grid-template-columns: 24px 1fr; gap: var(--naswa-space-3); align-items: start; }
+  .alert__icon { width: 24px; height: 24px; display: grid; place-items: center; color: var(--naswa-info); font-family: var(--naswa-font-mono); font-weight: var(--naswa-fw-bold); font-size: 14px; line-height: 1; }
+  .alert__title { font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); margin-bottom: 2px; font-size: var(--naswa-fs-sm); }
+  .alert__body { color: var(--naswa-fg); font-size: var(--naswa-fs-sm); }
+  .alert--success { border-left-color: var(--naswa-success); } .alert--success .alert__icon { color: var(--naswa-success); }
+  .alert--warning { border-left-color: var(--naswa-warning); } .alert--warning .alert__icon { color: var(--naswa-warning); }
+  .alert--danger { border-left-color: var(--naswa-danger); } .alert--danger .alert__icon { color: var(--naswa-danger); }
+
+  /* Badges */
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-family: var(--naswa-font-mono); font-size: 11px; font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 8px; border-radius: var(--naswa-radius-xs); border: var(--naswa-bw-hair) solid transparent; }
+  .badge--neutral { background: var(--naswa-surface-tint); color: var(--naswa-fg-strong); border-color: var(--naswa-border); }
+  .badge--info { background: color-mix(in srgb, var(--naswa-info) 12%, var(--naswa-surface)); color: var(--naswa-link-blue-hover); border-color: color-mix(in srgb, var(--naswa-info) 30%, transparent); }
+  .badge--success { background: color-mix(in srgb, var(--naswa-success) 12%, var(--naswa-surface)); color: var(--naswa-success); border-color: color-mix(in srgb, var(--naswa-success) 30%, transparent); }
+  .badge--warning { background: color-mix(in srgb, var(--naswa-warning) 12%, var(--naswa-surface)); color: var(--naswa-warning); border-color: color-mix(in srgb, var(--naswa-warning) 30%, transparent); }
+  .badge--danger { background: color-mix(in srgb, var(--naswa-danger) 12%, var(--naswa-surface)); color: var(--naswa-red-deep); border-color: color-mix(in srgb, var(--naswa-danger) 30%, transparent); }
+
+  /* Tabs */
+  .tabs { border: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .tabs__list { display: flex; gap: 0; background: var(--naswa-surface-tint); border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); flex-wrap: wrap; }
+  .tabs__tab { background: transparent; border: 0; padding: 12px 18px; font-family: var(--naswa-font-body); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); color: var(--naswa-muted); cursor: pointer; border-bottom: var(--naswa-bw-rule) solid transparent; }
+  .tabs__tab:hover { color: var(--naswa-fg-strong); }
+  .tabs__tab[aria-selected="true"] { color: var(--naswa-link-blue); border-bottom-color: var(--naswa-link-blue); background: var(--naswa-surface); }
+  .tabs__panel { padding: var(--naswa-space-5); }
+  .tabs__panel[hidden] { display: none; }
+
+  /* Pill tabs (program subnav) */
+  .subnav-tabs { display: flex; flex-wrap: wrap; gap: var(--naswa-space-3); }
+  .subnav-tab { display: inline-flex; align-items: center; padding: 8px 16px; border-radius: var(--naswa-radius-md); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); border: var(--naswa-bw-rule) solid var(--naswa-cta-blue); color: var(--naswa-cta-blue); background: transparent; cursor: pointer; }
+  .subnav-tab:hover { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); }
+  .subnav-tab[aria-current="page"] { background: var(--naswa-navy); color: var(--naswa-on-navy); border-color: var(--naswa-navy); }
+
+  /* Accordion (<details>) */
+  .accordion { border: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .accordion details { border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .accordion details:last-child { border-bottom: 0; }
+  .accordion summary { list-style: none; cursor: pointer; padding: var(--naswa-space-4) var(--naswa-space-5); display: flex; align-items: center; gap: var(--naswa-space-3); font-weight: var(--naswa-fw-bold); color: var(--naswa-navy-ink); font-size: var(--naswa-fs-md); }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary::before { content: "+"; font-family: var(--naswa-font-mono); width: 20px; height: 20px; display: grid; place-items: center; border: 1px solid var(--naswa-border); color: var(--naswa-link-blue); font-weight: var(--naswa-fw-bold); font-size: 14px; line-height: 1; }
+  .accordion details[open] summary::before { content: "−"; background: var(--naswa-link-blue); color: var(--naswa-on-navy); border-color: var(--naswa-link-blue); }
+  .accordion summary:hover { background: var(--naswa-surface-tint); }
+  .accordion__body { padding: 0 var(--naswa-space-5) var(--naswa-space-5) calc(var(--naswa-space-5) + 32px); color: var(--naswa-fg); font-size: var(--naswa-fs-sm); }
+
+  /* Dialog */
+  dialog.naswa-modal { border: var(--naswa-bw-hair) solid var(--naswa-border); border-radius: var(--naswa-radius-xs); padding: 0; max-width: 480px; width: 90vw; box-shadow: var(--naswa-shadow-modal); }
+  dialog.naswa-modal::backdrop { background: rgba(14, 47, 77, 0.45); }
+  .modal__head { background: var(--naswa-navy); color: var(--naswa-on-navy); padding: var(--naswa-space-4) var(--naswa-space-5); display: flex; justify-content: space-between; align-items: center; }
+  .modal__title { font-weight: var(--naswa-fw-bold); font-size: var(--naswa-fs-md); }
+  .modal__close { background: transparent; border: 0; color: var(--naswa-on-navy); font-size: 20px; cursor: pointer; line-height: 1; padding: 0 4px; }
+  .modal__body { padding: var(--naswa-space-5); color: var(--naswa-fg); font-size: var(--naswa-fs-sm); }
+  .modal__foot { display: flex; gap: var(--naswa-space-2); justify-content: flex-end; padding: var(--naswa-space-4) var(--naswa-space-5); border-top: var(--naswa-bw-hair) solid var(--naswa-divider-faint); background: var(--naswa-surface-tint); }
+
+  /* Component card scaffold */
+  .cmp-card { border: var(--naswa-bw-hair) solid var(--naswa-border); margin-bottom: var(--naswa-space-6); }
+  .cmp-card__head { padding: var(--naswa-space-4) var(--naswa-space-5); border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); display: flex; flex-wrap: wrap; gap: var(--naswa-space-3); align-items: baseline; }
+  .cmp-card__title { font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); font-size: var(--naswa-fs-md); }
+  .cmp-card__role { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+  .cmp-card__demo { padding: var(--naswa-space-6); display: flex; flex-direction: column; gap: var(--naswa-space-4); }
+  .cmp-card__demo--row { flex-direction: row; flex-wrap: wrap; align-items: flex-end; }
+  .cmp-card__state { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .cmp-card__state__lbl { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); }
+  .cmp-card__spec { padding: var(--naswa-space-4) var(--naswa-space-5); background: var(--naswa-surface-tint); border-top: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .cmp-card__spec table { width: 100%; border-collapse: collapse; font-size: var(--naswa-fs-xs); font-family: var(--naswa-font-mono); }
+  .cmp-card__spec th, .cmp-card__spec td { text-align: left; padding: 4px 8px; border-bottom: 1px dashed var(--naswa-divider-faint); }
+  .cmp-card__spec th { color: var(--naswa-muted); font-weight: var(--naswa-fw-bold); }
+  .cmp-card__spec tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">04 · components</div>
+    <h1 class="site-page-title">Components</h1>
+    <p class="site-page-lede">Each component shows a live example, a state matrix, and a spec table listing the tokens applied. Tabs, accordion, and modal are real — keyboard- and screen-reader-friendly.</p>
+  </header>
+
+  <div class="site-layout">
+
+    <aside class="site-side" aria-label="On this page">
+      <div class="site-side__h">on this page</div>
+      <ul class="site-side__list">
+        <li><a class="site-side__link" href="#buttons">Buttons</a></li>
+        <li><a class="site-side__link" href="#inputs">Inputs</a></li>
+        <li><a class="site-side__link" href="#cards">Cards &amp; tiles</a></li>
+        <li><a class="site-side__link" href="#alerts">Alerts</a></li>
+        <li><a class="site-side__link" href="#badges">Badges</a></li>
+        <li><a class="site-side__link" href="#tabs">Tabs</a></li>
+        <li><a class="site-side__link" href="#subnav">Program subnav</a></li>
+        <li><a class="site-side__link" href="#accordion">Accordion</a></li>
+        <li><a class="site-side__link" href="#dialog">Dialog</a></li>
+      </ul>
+    </aside>
+
+    <div>
+
+      <section id="buttons" class="site-section">
+        <h2 class="site-section__h">Buttons</h2>
+        <p class="site-section__sub">Primary actions use <code class="code-inline">--naswa-cta-blue</code>. Danger is reserved for destructive actions and LOGIN entry. Outline is the secondary; ghost is tertiary.</p>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head">
+            <div class="cmp-card__title">Primary</div>
+            <div class="cmp-card__role">.btn .btn--primary · NASWA CTA blue fill</div>
+          </div>
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">default</span><button class="btn btn--primary" type="button">Visit the Library</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">hover</span><button class="btn btn--primary" type="button" style="background:var(--naswa-cta-blue-hover);border-color:var(--naswa-cta-blue-hover)">Visit the Library</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">active</span><button class="btn btn--primary" type="button" style="background:var(--naswa-navy-deep);border-color:var(--naswa-navy-deep)">Visit the Library</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">focus</span><button class="btn btn--primary" type="button" style="outline:3px solid color-mix(in srgb,var(--naswa-link-blue) 45%,transparent);outline-offset:2px">Visit the Library</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">disabled</span><button class="btn btn--primary" type="button" disabled>Visit the Library</button></div>
+          </div>
+          <div class="cmp-card__spec">
+            <table><thead><tr><th>property</th><th>token</th></tr></thead><tbody>
+              <tr><td>background</td><td>--naswa-cta-blue</td></tr>
+              <tr><td>text</td><td>--naswa-on-navy</td></tr>
+              <tr><td>border-width</td><td>--naswa-bw-rule (2px)</td></tr>
+              <tr><td>radius</td><td>--naswa-radius-sm (4px)</td></tr>
+              <tr><td>padding</td><td>10px 18px</td></tr>
+              <tr><td>font</td><td>--naswa-fs-sm / --naswa-fw-medium</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head">
+            <div class="cmp-card__title">Outline</div>
+            <div class="cmp-card__role">.btn .btn--outline · secondary action</div>
+          </div>
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">default</span><button class="btn btn--outline" type="button">Submit Testimony</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">hover</span><button class="btn btn--outline" type="button" style="background:color-mix(in srgb,var(--naswa-cta-blue) 8%,transparent)">Submit Testimony</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">disabled</span><button class="btn btn--outline" type="button" disabled>Submit Testimony</button></div>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head">
+            <div class="cmp-card__title">Danger</div>
+            <div class="cmp-card__role">.btn .btn--danger · member-action red · LOGIN, destructive only</div>
+          </div>
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">default</span><button class="btn btn--danger" type="button">LOGIN</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">hover</span><button class="btn btn--danger" type="button" style="background:var(--naswa-red-deep);border-color:var(--naswa-red-deep)">LOGIN</button></div>
+            <div class="cmp-card__state"><span class="cmp-card__state__lbl">disabled</span><button class="btn btn--danger" type="button" disabled>LOGIN</button></div>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head">
+            <div class="cmp-card__title">Pill (utility)</div>
+            <div class="cmp-card__role">.btn .btn--pill · MEMBERSHIP / LOGIN row</div>
+          </div>
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <button class="btn btn--pill" type="button" style="background:transparent;color:var(--naswa-fg-strong);border-color:var(--naswa-border-strong)">MEMBERSHIP</button>
+            <button class="btn btn--pill btn--danger" type="button">LOGIN</button>
+            <button class="btn btn--pill" type="button" style="background:transparent;color:var(--naswa-fg-strong);border-color:var(--naswa-border-strong)" disabled>MEMBERSHIP</button>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head">
+            <div class="cmp-card__title">Ghost</div>
+            <div class="cmp-card__role">.btn .btn--ghost · tertiary / "Today" on calendar</div>
+          </div>
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <button class="btn btn--ghost" type="button">Today</button>
+            <button class="btn btn--ghost" type="button" style="background:var(--naswa-surface-tint)">Today</button>
+            <button class="btn btn--ghost" type="button" disabled>Today</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="inputs" class="site-section">
+        <h2 class="site-section__h">Inputs</h2>
+        <p class="site-section__sub">Hairline border, 2px radius, 3px focus ring at 18% link blue. Required marker is the action red.</p>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head"><div class="cmp-card__title">Text input</div><div class="cmp-card__role">.field .field__input</div></div>
+          <div class="cmp-card__demo">
+            <div class="cmp-card__state" style="width:100%">
+              <span class="cmp-card__state__lbl">default</span>
+              <div class="field" style="width:100%;max-width:none">
+                <label class="field__label">Agency name <span class="req">*</span></label>
+                <input class="field__input" type="text" placeholder="e.g. Texas Workforce Commission" />
+                <span class="field__hint">Use the full official name on first reference.</span>
+              </div>
+            </div>
+            <div class="cmp-card__state" style="width:100%">
+              <span class="cmp-card__state__lbl">filled · focus</span>
+              <div class="field" style="width:100%;max-width:none">
+                <label class="field__label">Member email <span class="req">*</span></label>
+                <input class="field__input" type="email" value="dir.policy@workforce.gov" style="border-color:var(--naswa-link-blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--naswa-link-blue) 18%,transparent)" />
+              </div>
+            </div>
+            <div class="cmp-card__state" style="width:100%">
+              <span class="cmp-card__state__lbl">error</span>
+              <div class="field field--error" style="width:100%;max-width:none">
+                <label class="field__label">Member email <span class="req">*</span></label>
+                <input class="field__input" type="email" value="not-an-email" />
+                <span class="field__hint">Enter a valid agency email address.</span>
+              </div>
+            </div>
+            <div class="cmp-card__state" style="width:100%">
+              <span class="cmp-card__state__lbl">disabled</span>
+              <div class="field" style="width:100%;max-width:none">
+                <label class="field__label">Confirmation code</label>
+                <input class="field__input" type="text" value="UI-49281" disabled />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head"><div class="cmp-card__title">Select &amp; textarea</div><div class="cmp-card__role">.field__select · .field__textarea</div></div>
+          <div class="cmp-card__demo">
+            <div class="field" style="width:100%;max-width:none">
+              <label class="field__label">State</label>
+              <select class="field__select">
+                <option>Texas</option><option>California</option><option>New York</option><option>Florida</option>
+              </select>
+            </div>
+            <div class="field" style="width:100%;max-width:none">
+              <label class="field__label">Comments</label>
+              <textarea class="field__textarea" placeholder="Add context for the Subcommittee on State Engagement…"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="cards" class="site-section">
+        <h2 class="site-section__h">Cards &amp; tiles</h2>
+        <p class="site-section__sub">The three patterns from the NASWA captures: tile triplet (EXPLORE / SHARE / FOLLOW), program tile (4-up Integrity grid), and feature card (Library / Learning).</p>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head"><div class="cmp-card__title">Tile triplet</div><div class="cmp-card__role">.tile · surface-card · red eyebrow</div></div>
+          <div class="cmp-card__demo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--naswa-space-4)">
+            <div class="tile"><span class="tile__eyebrow">EXPLORE</span><span class="tile__title">NASWA Library</span><p class="tile__body">Search 2,400+ artefacts of state-agency practice — guides, templates, evaluations.</p><button class="btn btn--primary" type="button">Visit the Library</button></div>
+            <div class="tile"><span class="tile__eyebrow">SHARE</span><span class="tile__title">Submit a Resource</span><p class="tile__body">Contribute your state's policies, RFPs, or technical documentation for member review.</p><button class="btn btn--primary" type="button">Submit Resource</button></div>
+            <div class="tile"><span class="tile__eyebrow">FOLLOW</span><span class="tile__title">Newsletter</span><p class="tile__body">Monthly digest of workforce policy, UI integrity, and federal partner updates.</p><button class="btn btn--primary" type="button">Subscribe</button></div>
+          </div>
+        </div>
+
+        <div class="cmp-card">
+          <div class="cmp-card__head"><div class="cmp-card__title">Program tile</div><div class="cmp-card__role">.program-tile · 4-up Integrity grid</div></div>
+          <div class="cmp-card__demo" style="display:grid;grid-template-columns:repeat(4,1fr);gap:var(--naswa-space-4)">
+            <div class="program-tile"><div class="program-tile__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg></div><span class="program-tile__name">State Engagement Team</span><span class="program-tile__desc">Field support for state UI integrity work.</span></div>
+            <div class="program-tile"><div class="program-tile__icon program-tile__icon--red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="0"/><path d="M3 8h18M8 4v16"/></svg></div><span class="program-tile__name">Integrity Data Hub</span><span class="program-tile__desc">Cross-state matching for claim review.</span></div>
+            <div class="program-tile"><div class="program-tile__icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><span class="program-tile__name">Behavioral Insights</span><span class="program-tile__desc">Plain-language nudge research for claimant comms.</span></div>
+            <div class="program-tile"><div class="program-tile__icon program-tile__icon--red"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/></svg></div><span class="program-tile__name">NASWA Library</span><span class="program-tile__desc">Canonical reference for member practice.</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="alerts" class="site-section">
+        <h2 class="site-section__h">Alerts</h2>
+        <p class="site-section__sub">Hairline-border + 4px left rule. The rule color is the only thing that changes between tones.</p>
+        <div class="cmp-card">
+          <div class="cmp-card__demo">
+            <div class="alert"><span class="alert__icon">i</span><div><div class="alert__title">Member resource</div><div class="alert__body">The State Engagement Team posts office hours every Thursday at 14:00 ET.</div></div></div>
+            <div class="alert alert--success"><span class="alert__icon">✓</span><div><div class="alert__title">Testimony filed</div><div class="alert__body">Your testimony is now in the Subcommittee queue for the May 14 hearing.</div></div></div>
+            <div class="alert alert--warning"><span class="alert__icon">!</span><div><div class="alert__title">Profile incomplete</div><div class="alert__body">Add your agency role to receive program announcements.</div></div></div>
+            <div class="alert alert--danger"><span class="alert__icon">!</span><div><div class="alert__title">Access denied</div><div class="alert__body">This page is restricted to NASWA members. Sign in to continue.</div></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="badges" class="site-section">
+        <h2 class="site-section__h">Badges</h2>
+        <div class="cmp-card">
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <span class="badge badge--neutral">Draft</span>
+            <span class="badge badge--info">In review</span>
+            <span class="badge badge--success">Published</span>
+            <span class="badge badge--warning">Action required</span>
+            <span class="badge badge--danger">Restricted</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="tabs" class="site-section">
+        <h2 class="site-section__h">Tabs</h2>
+        <p class="site-section__sub">Keyboard-navigable (←/→/Home/End). Active tab adopts the link-blue underline used on the main nav.</p>
+        <div class="cmp-card">
+          <div class="cmp-card__demo">
+            <div class="tabs" data-tabs>
+              <div class="tabs__list" role="tablist" aria-label="Programs">
+                <button class="tabs__tab" role="tab" id="tb1" aria-selected="true" aria-controls="tp1">Library</button>
+                <button class="tabs__tab" role="tab" id="tb2" aria-selected="false" aria-controls="tp2" tabindex="-1">Learning</button>
+                <button class="tabs__tab" role="tab" id="tb3" aria-selected="false" aria-controls="tp3" tabindex="-1">Integrity Center</button>
+                <button class="tabs__tab" role="tab" id="tb4" aria-selected="false" aria-controls="tp4" tabindex="-1">UI ICON</button>
+              </div>
+              <div class="tabs__panel" role="tabpanel" id="tp1" aria-labelledby="tb1"><strong>NASWA Library</strong> — search 2,400+ artefacts contributed by member agencies. Filter by state, topic, and document type.</div>
+              <div class="tabs__panel" role="tabpanel" id="tp2" aria-labelledby="tb2" hidden><strong>NASWA Learning</strong> — self-paced courses and member-only office hours covering UI fundamentals, claim review, and BIT methods.</div>
+              <div class="tabs__panel" role="tabpanel" id="tp3" aria-labelledby="tb3" hidden><strong>UI Integrity Center</strong> — cross-state collaboration on claim review, data matching, and behavioral insights.</div>
+              <div class="tabs__panel" role="tabpanel" id="tp4" aria-labelledby="tb4" hidden><strong>UI Interstate Connection Network (UI ICON)</strong> — interstate communications backbone for unemployment insurance.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="subnav" class="site-section">
+        <h2 class="site-section__h">Program subnav (pill tabs)</h2>
+        <p class="site-section__sub">Used on every program page — blue-outline inactive, navy-fill active.</p>
+        <div class="cmp-card">
+          <div class="cmp-card__demo">
+            <div class="subnav-tabs" data-subnav>
+              <button class="subnav-tab" type="button" aria-current="page">Library</button>
+              <button class="subnav-tab" type="button">Learning</button>
+              <button class="subnav-tab" type="button">Integrity Center</button>
+              <button class="subnav-tab" type="button">UI ICON</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="accordion" class="site-section">
+        <h2 class="site-section__h">Accordion</h2>
+        <p class="site-section__sub">Native <code class="code-inline">&lt;details&gt;</code> + <code class="code-inline">&lt;summary&gt;</code>. Keyboard / screen-reader behavior comes free from the browser.</p>
+        <div class="cmp-card">
+          <div class="cmp-card__demo">
+            <div class="accordion">
+              <details open><summary>Who can join NASWA?</summary><div class="accordion__body">All 50 state workforce agencies, D.C., and U.S. territories. Affiliate councils have separate criteria.</div></details>
+              <details><summary>What does the UI Integrity Center provide?</summary><div class="accordion__body">Cross-state data matching, behavioral-insights research, and a State Engagement Team supporting claim review and fraud prevention.</div></details>
+              <details><summary>How do I submit a resource to the Library?</summary><div class="accordion__body">Sign in, open the Submit a Resource form, attach the document, and select the contributing state and topic. Curation responds within 5 business days.</div></details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="dialog" class="site-section">
+        <h2 class="site-section__h">Dialog</h2>
+        <p class="site-section__sub">Native <code class="code-inline">&lt;dialog&gt;</code>. Esc closes; backdrop click optional. Shadow uses <code class="code-inline">--naswa-shadow-modal</code> — the only place a heavy shadow ships.</p>
+        <div class="cmp-card">
+          <div class="cmp-card__demo cmp-card__demo--row">
+            <button class="btn btn--primary" type="button" id="open-dialog">Open dialog</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<dialog class="naswa-modal" id="naswa-dialog" aria-labelledby="dlg-title">
+  <header class="modal__head"><h2 class="modal__title" id="dlg-title">Confirm submission</h2><button class="modal__close" type="button" data-close aria-label="Close">×</button></header>
+  <div class="modal__body">You are about to file testimony with the Subcommittee on State Engagement for the hearing on 05/14/2026. Confirm to send the document for clerk review.</div>
+  <footer class="modal__foot">
+    <button class="btn btn--outline" type="button" data-close>Cancel</button>
+    <button class="btn btn--primary" type="button" data-close>File testimony</button>
+  </footer>
+</dialog>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">components · 9 patterns · 5 states each</div>
+  </div>
+</footer>
+
+<script>
+  // --- Tabs ---
+  document.querySelectorAll('[data-tabs]').forEach(tabs => {
+    const tabBtns = [...tabs.querySelectorAll('[role="tab"]')];
+    const panels = tabBtns.map(b => document.getElementById(b.getAttribute('aria-controls')));
+    function select(i) {
+      tabBtns.forEach((b, idx) => {
+        const on = idx === i;
+        b.setAttribute('aria-selected', on);
+        b.tabIndex = on ? 0 : -1;
+        panels[idx].hidden = !on;
+      });
+      tabBtns[i].focus();
+    }
+    tabBtns.forEach((b, i) => {
+      b.addEventListener('click', () => select(i));
+      b.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); select((i + 1) % tabBtns.length); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); select((i - 1 + tabBtns.length) % tabBtns.length); }
+        else if (e.key === 'Home') { e.preventDefault(); select(0); }
+        else if (e.key === 'End') { e.preventDefault(); select(tabBtns.length - 1); }
+      });
+    });
+  });
+
+  // --- Program subnav ---
+  document.querySelectorAll('[data-subnav]').forEach(group => {
+    const btns = [...group.querySelectorAll('.subnav-tab')];
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'page');
+    }));
+  });
+
+  // --- Dialog ---
+  const dlg = document.getElementById('naswa-dialog');
+  document.getElementById('open-dialog').addEventListener('click', () => dlg.showModal());
+  dlg.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', () => dlg.close()));
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+  // --- Side-nav active state ---
+  const sideLinks = document.querySelectorAll('.site-side__link');
+  const sectionMap = {};
+  sideLinks.forEach(a => { sectionMap[a.getAttribute('href').slice(1)] = a; });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const link = sectionMap[en.target.id]; if (!link) return;
+      if (en.isIntersecting) { sideLinks.forEach(l => l.classList.remove('is-active')); link.classList.add('is-active'); }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  document.querySelectorAll('.site-section[id]').forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

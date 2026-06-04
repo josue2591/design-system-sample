@@ -1,0 +1,166 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASWA Design System — Reference</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  .hero { padding: var(--naswa-space-16) 0 var(--naswa-space-12); border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); margin-bottom: var(--naswa-space-12); }
+  .hero__eyebrow { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-eyebrow); margin-bottom: var(--naswa-space-4); }
+  .hero__name { font-size: clamp(40px, 6vw, 64px); font-weight: var(--naswa-fw-bold); color: var(--naswa-link-blue); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--naswa-space-4); max-width: 18ch; }
+  .hero__statement { font-size: var(--naswa-fs-lg); color: var(--naswa-fg); max-width: 64ch; line-height: var(--naswa-leading-snug); }
+  .hero__statement strong { color: var(--naswa-fg-strong); }
+
+  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: var(--naswa-bw-hair) solid var(--naswa-border); margin-bottom: var(--naswa-space-12); }
+  .stat { padding: var(--naswa-space-6); border-right: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .stat:last-child { border-right: 0; }
+  .stat__num { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-3xl); font-weight: var(--naswa-fw-bold); color: var(--naswa-link-blue); font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: var(--naswa-space-2); }
+  .stat__label { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); }
+  @media (max-width: 720px) { .stat-row { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:nth-child(1), .stat:nth-child(2) { border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); } }
+
+  .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--naswa-space-4); margin-bottom: var(--naswa-space-12); }
+  .nav-card { display: block; padding: var(--naswa-space-6); border: var(--naswa-bw-hair) solid var(--naswa-border); background: var(--naswa-surface); color: var(--naswa-fg); transition: border-color var(--naswa-duration-base) var(--naswa-ease-standard); }
+  .nav-card:hover { border-color: var(--naswa-link-blue); text-decoration: none; }
+  .nav-card__num { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); margin-bottom: var(--naswa-space-2); letter-spacing: 0.06em; }
+  .nav-card__title { font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); color: var(--naswa-link-blue); margin-bottom: var(--naswa-space-2); }
+  .nav-card__body { color: var(--naswa-muted); font-size: var(--naswa-fs-sm); }
+  .nav-card__arrow { display: inline-block; margin-top: var(--naswa-space-3); font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-sm); color: var(--naswa-link-blue); }
+  @media (max-width: 860px) { .nav-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 540px) { .nav-grid { grid-template-columns: 1fr; } }
+
+  .personality { display: grid; grid-template-columns: 220px 1fr; gap: var(--naswa-space-8); padding: var(--naswa-space-8) 0; border-top: var(--naswa-bw-hair) solid var(--naswa-border); border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); margin-bottom: var(--naswa-space-12); }
+  .personality__h { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); }
+  .personality__list { display: flex; flex-wrap: wrap; gap: var(--naswa-space-2); }
+  .pchip { display: inline-flex; align-items: center; padding: 6px 12px; border: var(--naswa-bw-hair) solid var(--naswa-border); border-radius: var(--naswa-radius-pill); font-size: var(--naswa-fs-sm); color: var(--naswa-fg-strong); background: var(--naswa-surface); }
+  .pchip--accent { color: var(--naswa-link-blue); border-color: var(--naswa-link-blue); }
+  @media (max-width: 720px) { .personality { grid-template-columns: 1fr; gap: var(--naswa-space-4); } }
+
+  .source { padding: var(--naswa-space-8) 0; border-top: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .source__h { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); margin-bottom: var(--naswa-space-4); }
+  .source__list { columns: 2; column-gap: var(--naswa-space-10); font-size: var(--naswa-fs-sm); color: var(--naswa-fg); }
+  .source__list li { break-inside: avoid; padding: 4px 0; font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); list-style: none; }
+  .source__list li::before { content: "—  "; color: var(--naswa-border-strong); }
+  @media (max-width: 640px) { .source__list { columns: 1; } }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" aria-current="page" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <section class="hero">
+    <div class="hero__eyebrow">v1.0 · maintained from naswa.org captures</div>
+    <h1 class="hero__name">The National Association of Design System</h1>
+    <p class="hero__statement">An <strong>institutional, civic, plain-spoken</strong> system for member-facing government and workforce-agency surfaces. Calm navy chrome, a single editorial red rule, two reserved member-action reds, and one CTA blue — built so policy content, programs, and member tools read like a federal/state property without feeling bureaucratic.</p>
+  </section>
+
+  <section class="stat-row" aria-label="System counts">
+    <div class="stat"><div class="stat__num">26</div><div class="stat__label">color tokens</div></div>
+    <div class="stat"><div class="stat__num">10</div><div class="stat__label">type sizes</div></div>
+    <div class="stat"><div class="stat__num">13</div><div class="stat__label">spacing values</div></div>
+    <div class="stat"><div class="stat__num">4</div><div class="stat__label">radii · 3 borders</div></div>
+  </section>
+
+  <section class="personality" aria-label="Personality">
+    <div class="personality__h">personality</div>
+    <div class="personality__list">
+      <span class="pchip pchip--accent">trustworthy</span>
+      <span class="pchip pchip--accent">official</span>
+      <span class="pchip">plain-spoken</span>
+      <span class="pchip">member-first</span>
+      <span class="pchip">low-ornament</span>
+      <span class="pchip">dense on substance</span>
+      <span class="pchip">civic</span>
+      <span class="pchip">institutional</span>
+    </div>
+  </section>
+
+  <nav class="nav-grid" aria-label="System sections">
+    <a class="nav-card" href="colors.html">
+      <div class="nav-card__num">01 · color</div>
+      <div class="nav-card__title">Color</div>
+      <p class="nav-card__body">26 tokens: brand navy + link blue, two reserved reds (action vs editorial), neutral surfaces, status. Click any swatch to copy its hex.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+    <a class="nav-card" href="typography.html">
+      <div class="nav-card__num">02 · type</div>
+      <div class="nav-card__title">Typography</div>
+      <p class="nav-card__body">Open Sans display + body, JetBrains Mono for IDs and numerics. 10-step scale from 11px to 56px with live specimens.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+    <a class="nav-card" href="spacing.html">
+      <div class="nav-card__num">03 · spacing</div>
+      <div class="nav-card__title">Spacing &amp; layout</div>
+      <p class="nav-card__body">4px-base spacing scale, container widths, breakpoints, radii, border weights, and shadow elevations.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+    <a class="nav-card" href="components.html">
+      <div class="nav-card__num">04 · components</div>
+      <div class="nav-card__title">Components</div>
+      <p class="nav-card__body">Buttons, inputs, cards, tiles, tabs, accordion, dialog, alerts, badges — each with default/hover/active/focus/disabled states.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+    <a class="nav-card" href="docs.html">
+      <div class="nav-card__num">05 · docs</div>
+      <div class="nav-card__title">Usage &amp; voice</div>
+      <p class="nav-card__body">Principles, do's and don'ts, accessibility notes (contrast, focus, hit targets), and the NASWA voice and tone reference.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+    <a class="nav-card" href="examples.html">
+      <div class="nav-card__num">06 · examples</div>
+      <div class="nav-card__title">Composed screens</div>
+      <p class="nav-card__body">Library dashboard, member contact form, and a marketing program block — all assembled from tokens and components only.</p>
+      <span class="nav-card__arrow">→ open</span>
+    </a>
+  </nav>
+
+  <section class="source">
+    <div class="source__h">brand source — naswa.org page captures</div>
+    <ul class="source__list">
+      <li>naswa.org/user/login</li>
+      <li>naswa.org/library</li>
+      <li>naswa.org/learning</li>
+      <li>naswa.org/events-calendar</li>
+      <li>naswa.org/integrity-center</li>
+      <li>naswa.org/icon</li>
+      <li>naswa.org/partner-with-us/technology-consulting</li>
+      <li>naswa.org/government-relations/legislation-testimony</li>
+      <li>naswa.org/affiliates</li>
+      <li>naswa.org/contact-us</li>
+      <li>Constant Contact — NASWA newsletter masthead (April 2026)</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">built from naswa.org captures · <a href="docs.html">read the docs →</a></div>
+  </div>
+</footer>
+
+</body>
+</html>

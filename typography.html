@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Typography — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  .family-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--naswa-space-4); margin-bottom: var(--naswa-space-10); }
+  @media (max-width: 960px) { .family-grid { grid-template-columns: 1fr; } }
+  .fam { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-6); display: flex; flex-direction: column; gap: var(--naswa-space-4); }
+  .fam__role { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); }
+  .fam__name { font-size: 36px; line-height: 1; font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); }
+  .fam__name.body { font-family: var(--naswa-font-body); }
+  .fam__name.mono { font-family: var(--naswa-font-mono); }
+  .fam__stack { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); line-height: 1.55; padding: var(--naswa-space-2) 0; border-top: var(--naswa-bw-hair) dashed var(--naswa-divider-faint); border-bottom: var(--naswa-bw-hair) dashed var(--naswa-divider-faint); word-break: break-word; }
+  .fam__weights { display: flex; flex-direction: column; gap: 6px; }
+  .fam__weights > div { display: grid; grid-template-columns: 60px 1fr; gap: var(--naswa-space-4); align-items: baseline; }
+  .fam__weights .w { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+  .fam__weights .specimen { font-size: var(--naswa-fs-lg); color: var(--naswa-fg-strong); line-height: 1.2; }
+  .fam__weights .specimen.body { font-family: var(--naswa-font-body); }
+  .fam__weights .specimen.mono { font-family: var(--naswa-font-mono); }
+
+  .scale-card { display: grid; grid-template-columns: 90px 80px 80px 1fr; gap: var(--naswa-space-4); align-items: baseline; padding: var(--naswa-space-4) 0; border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); }
+  .scale-card:last-child { border-bottom: 0; }
+  .scale-card .tok { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-link-blue); }
+  .scale-card .sz { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); font-variant-numeric: tabular-nums; }
+  .scale-card .lh { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); font-variant-numeric: tabular-nums; }
+  .scale-card .sp { color: var(--naswa-fg-strong); line-height: 1.1; }
+  @media (max-width: 720px) {
+    .scale-card { grid-template-columns: 1fr 1fr; }
+    .scale-card .sp { grid-column: 1 / -1; }
+  }
+
+  .specimens > * { margin-bottom: var(--naswa-space-4); }
+  .specimens .lbl { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); margin-bottom: 2px; }
+  .specimens h1, .specimens h2, .specimens h3, .specimens h4, .specimens h5 { color: var(--naswa-link-blue); margin: 0; line-height: var(--naswa-leading-tight); }
+  .specimens h4 { color: var(--naswa-subhead-red); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); }
+  .specimens h5 { font-size: var(--naswa-fs-sm); text-transform: uppercase; letter-spacing: var(--naswa-tracking-eyebrow); color: var(--naswa-muted); font-weight: var(--naswa-fw-bold); }
+  .specimens .lead { font-size: var(--naswa-fs-md); color: var(--naswa-fg); max-width: 72ch; }
+  .specimens .body { font-size: var(--naswa-fs-base); color: var(--naswa-fg); max-width: 72ch; }
+  .specimens .caption { font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+  .specimens .uppercase-nav { font-family: var(--naswa-font-display); font-size: var(--naswa-fs-xs); font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); color: var(--naswa-navy-ink); }
+  .specimens .data { font-family: var(--naswa-font-mono); font-variant-numeric: tabular-nums; color: var(--naswa-fg-strong); }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">02 · type</div>
+    <h1 class="site-page-title">Typography</h1>
+    <p class="site-page-lede">Open Sans for display and body, JetBrains Mono for IDs, code, and tabular numerics. A 10-step scale from 11px (tracked tile eyebrow) to 56px (reserved editorial display). Page titles run in <code class="code-inline">--naswa-link-blue</code>; editorial subheads use <code class="code-inline">--naswa-subhead-red</code>.</p>
+  </header>
+
+  <div class="site-layout">
+
+    <aside class="site-side" aria-label="On this page">
+      <div class="site-side__h">on this page</div>
+      <ul class="site-side__list">
+        <li><a class="site-side__link" href="#families">Families</a></li>
+        <li><a class="site-side__link" href="#scale">Type scale</a></li>
+        <li><a class="site-side__link" href="#specimens">Live specimens</a></li>
+        <li><a class="site-side__link" href="#tracking">Tracking &amp; leading</a></li>
+      </ul>
+    </aside>
+
+    <div>
+
+      <section id="families" class="site-section">
+        <h2 class="site-section__h">Families</h2>
+        <p class="site-section__sub">Two families in production — Open Sans does both display and body (NASWA does not run a separate display face), JetBrains Mono handles tabular numerics, IDs, and code samples. System fallbacks render the package without web-font loading.</p>
+
+        <div class="family-grid">
+          <div class="fam">
+            <div class="fam__role">display</div>
+            <div class="fam__name">Open Sans</div>
+            <div class="fam__stack">"Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif</div>
+            <div class="fam__weights">
+              <div><span class="w">400</span><span class="specimen" style="font-weight:400">National Association</span></div>
+              <div><span class="w">600</span><span class="specimen" style="font-weight:600">National Association</span></div>
+              <div><span class="w">700</span><span class="specimen" style="font-weight:700">National Association</span></div>
+              <div><span class="w">800</span><span class="specimen" style="font-weight:800">National Association</span></div>
+            </div>
+          </div>
+
+          <div class="fam">
+            <div class="fam__role">body</div>
+            <div class="fam__name body">Open Sans</div>
+            <div class="fam__stack">"Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif</div>
+            <div class="fam__weights">
+              <div><span class="w">400</span><span class="specimen body" style="font-weight:400">State workforce agency partners.</span></div>
+              <div><span class="w">600</span><span class="specimen body" style="font-weight:600">State workforce agency partners.</span></div>
+              <div><span class="w">700</span><span class="specimen body" style="font-weight:700">State workforce agency partners.</span></div>
+            </div>
+          </div>
+
+          <div class="fam">
+            <div class="fam__role">mono</div>
+            <div class="fam__name mono">JetBrains Mono</div>
+            <div class="fam__stack">"JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace</div>
+            <div class="fam__weights">
+              <div><span class="w">400</span><span class="specimen mono" style="font-weight:400">ticket #UI-49281</span></div>
+              <div><span class="w">500</span><span class="specimen mono" style="font-weight:500">ticket #UI-49281</span></div>
+              <div><span class="w">700</span><span class="specimen mono" style="font-weight:700">ticket #UI-49281</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scale" class="site-section">
+        <h2 class="site-section__h">Type scale</h2>
+        <p class="site-section__sub">10 sizes. Body defaults to <strong>15 / 1.55</strong>. Display sizes use <strong>1.2</strong> leading. Anything over 30px uses tight letter-spacing (<code class="code-inline">-0.01em</code>) at NASWA's request.</p>
+
+        <div class="scale-card"><span class="tok">--naswa-fs-4xl</span><span class="sz">56px</span><span class="lh">1.2 · -0.02em</span><span class="sp" style="font-size:56px">Editorial display</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-3xl</span><span class="sz">40px</span><span class="lh">1.2 · -0.02em</span><span class="sp" style="font-size:40px">Newsletter masthead</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-2xl</span><span class="sz">30px</span><span class="lh">1.2 · -0.01em</span><span class="sp" style="font-size:30px">Page title — Library</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-xl</span><span class="sz">24px</span><span class="lh">1.2</span><span class="sp" style="font-size:24px">Section heading</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-lg</span><span class="sz">20px</span><span class="lh">1.35</span><span class="sp" style="font-size:20px">Card title / program subhead</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-md</span><span class="sz">17px</span><span class="lh">1.55</span><span class="sp" style="font-size:17px">Lead paragraph for member surfaces</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-base</span><span class="sz">15px</span><span class="lh">1.55</span><span class="sp" style="font-size:15px">Default body — running copy and lists</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-sm</span><span class="sz">14px</span><span class="lh">1.5</span><span class="sp" style="font-size:14px">Secondary body, button text, captions</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-xs</span><span class="sz">12px</span><span class="lh">1.5</span><span class="sp" style="font-size:12px">Uppercase nav, calendar weekday, meta</span></div>
+        <div class="scale-card"><span class="tok">--naswa-fs-xxs</span><span class="sz">11px</span><span class="lh">1.4</span><span class="sp" style="font-size:11px">Tile eyebrow, footer microtext</span></div>
+      </section>
+
+      <section id="specimens" class="site-section">
+        <h2 class="site-section__h">Live specimens</h2>
+        <p class="site-section__sub">The same elements you will compose. Page title in link blue; editorial subhead (<code class="code-inline">h4</code>) in subhead red; body in <code class="code-inline">--naswa-fg</code>.</p>
+
+        <div class="specimens">
+          <div class="lbl">h1 · page title · 30 / 1.2</div>
+          <h1>UI Integrity Center</h1>
+
+          <div class="lbl">h2 · section heading · 24 / 1.2</div>
+          <h2>State Engagement Team</h2>
+
+          <div class="lbl">h3 · card title · 20 / 1.35</div>
+          <h3>Get Started with Learning</h3>
+
+          <div class="lbl">h4 · editorial subhead · 17 / 1.35 · subhead red</div>
+          <h4>Don't Reinvent the Wheel!</h4>
+
+          <div class="lbl">h5 · eyebrow · 14 uppercase · muted · tracked 0.12em</div>
+          <h5>NASWA AFFILIATES</h5>
+
+          <div class="lbl">lead · 17 / 1.55</div>
+          <p class="lead">The National Association of State Workforce Agencies (NASWA) is the national organization representing all 50 state workforce agencies, D.C., and U.S. territories.</p>
+
+          <div class="lbl">body · 15 / 1.55</div>
+          <p class="body">NASWA agencies deliver training, employment, career, business, and wage-and-hour services and administer unemployment insurance, veteran reemployment, and labor-market information programs. The Library is the canonical reference for state-agency practice patterns.</p>
+
+          <div class="lbl">caption · 12 / 1.5 · muted</div>
+          <p class="caption">Last updated: 04 / 19 / 2026 · Source: NASWA member portal</p>
+
+          <div class="lbl">uppercase nav · 12 · bold · 0.08em</div>
+          <p class="uppercase-nav">ABOUT &nbsp; · &nbsp; POLICY &amp; ADVOCACY &nbsp; · &nbsp; PROGRAMS &nbsp; · &nbsp; PARTNER WITH US &nbsp; · &nbsp; MEETINGS &nbsp; · &nbsp; RESOURCES</p>
+
+          <div class="lbl">tabular data · mono · tnum</div>
+          <p class="data">UI-49281 &nbsp;&nbsp; 04/19/2026 &nbsp;&nbsp; +1,402,883 claims &nbsp;&nbsp; $4.92M recovered</p>
+        </div>
+      </section>
+
+      <section id="tracking" class="site-section">
+        <h2 class="site-section__h">Tracking &amp; leading</h2>
+        <table class="site-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--naswa-tracking-nav</td><td class="mono">0.08em</td><td>Uppercase main nav, button-pill labels</td></tr>
+            <tr><td class="mono">--naswa-tracking-eyebrow</td><td class="mono">0.12em</td><td>Tile eyebrows, "NASWA AFFILIATES" label</td></tr>
+            <tr><td class="mono">--naswa-leading-tight</td><td class="mono">1.2</td><td>Display + section headings</td></tr>
+            <tr><td class="mono">--naswa-leading-snug</td><td class="mono">1.35</td><td>Card titles, multi-line program names</td></tr>
+            <tr><td class="mono">--naswa-leading-body</td><td class="mono">1.55</td><td>Body copy default</td></tr>
+            <tr><td class="mono">--naswa-leading-loose</td><td class="mono">1.7</td><td>Long-form member bullet lists</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">type · 10 sizes · 2 families</div>
+  </div>
+</footer>
+
+<script>
+  const sideLinks = document.querySelectorAll('.site-side__link');
+  const sectionMap = {};
+  sideLinks.forEach(a => { sectionMap[a.getAttribute('href').slice(1)] = a; });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const link = sectionMap[en.target.id];
+      if (!link) return;
+      if (en.isIntersecting) { sideLinks.forEach(l => l.classList.remove('is-active')); link.classList.add('is-active'); }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  document.querySelectorAll('.site-section[id]').forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,369 @@
+/* =============================================================
+   The National Association of Design System — tokens
+   Source: naswa.org screenshot evidence (login, library, learning,
+   events calendar, integrity center, UI ICON program, partner-with-us,
+   government relations, contact us, affiliates, constant-contact
+   newsletter). Colors sampled from those captures.
+   ============================================================= */
+
+:root {
+  /* ---- Brand core ------------------------------------------------ */
+  --naswa-navy:           #1a4e7e;   /* primary header + footer band */
+  --naswa-navy-deep:      #143f66;   /* hover / pressed navy         */
+  --naswa-navy-ink:       #0e2f4d;   /* darkest navy text on light   */
+  --naswa-link-blue:      #1d6cb0;   /* page titles, link copy       */
+  --naswa-link-blue-hover:#155188;
+  --naswa-red:            #c62528;   /* LOGIN pill, primary CTA red  */
+  --naswa-red-deep:       #a31b1e;   /* hover red                    */
+  --naswa-red-rule:       #c0392b;   /* "NASWA Affiliates" divider   */
+  --naswa-subhead-red:    #b1372e;   /* "Don't Reinvent the Wheel!"  */
+  --naswa-cta-blue:       #1a5a9e;   /* "Visit the Library" button   */
+  --naswa-cta-blue-hover: #134879;
+
+  /* ---- Surfaces -------------------------------------------------- */
+  --bg:                   #ffffff;
+  --surface:              #ffffff;
+  --surface-tint:         #f4f6f8;   /* page-section alt band        */
+  --surface-card:         #e7eaee;   /* EXPLORE/SHARE/FOLLOW tiles   */
+  --surface-card-strong:  #d9dde2;
+  --surface-event:        #1f5a91;   /* calendar event bar (navy)    */
+  --surface-event-alt:    #2a6fae;
+  --shell:                #08090d;   /* deck-mode shell only         */
+
+  /* ---- Text ------------------------------------------------------ */
+  --fg:                   #2b2b2b;   /* body                         */
+  --fg-strong:            #1c1c1c;   /* prose emphasis               */
+  --muted:                #6b6f76;   /* meta, breadcrumb, captions   */
+  --muted-soft:           #9aa0a8;
+  --on-navy:              #ffffff;
+  --on-red:               #ffffff;
+
+  /* ---- Borders / rules ------------------------------------------ */
+  --border:               #d6d9dd;   /* form field, table cell       */
+  --border-strong:        #b9bdc3;
+  --border-rule:          var(--naswa-red-rule);
+  --divider-faint:        #e5e7ea;
+
+  /* ---- Status ---------------------------------------------------- */
+  --success:              #2f7a3a;
+  --warning:              #c87a17;
+  --danger:               var(--naswa-red);
+  --info:                 var(--naswa-link-blue);
+
+  /* ---- Type stacks ---------------------------------------------- */
+  /* NASWA.org renders body copy in a clean humanist sans (Open Sans
+     family in the captured pages). System fallbacks keep the package
+     usable without web-font load; bind real Open Sans below when font
+     files are dropped into /fonts.                                 */
+  --font-display:
+    "Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-body:
+    "Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono",
+    monospace;
+
+  /* ---- Type scale (px) ------------------------------------------ */
+  --fs-xxs:               11px;   /* tracked eyebrow / tile label   */
+  --fs-xs:                12px;   /* nav, meta                      */
+  --fs-sm:                14px;   /* secondary body                 */
+  --fs-base:              15px;   /* body                           */
+  --fs-md:                17px;   /* lead paragraph                 */
+  --fs-lg:                20px;   /* card title                     */
+  --fs-xl:                24px;   /* section heading                */
+  --fs-2xl:               30px;   /* page title (e.g. "Library")    */
+  --fs-3xl:               40px;
+  --fs-4xl:               56px;
+
+  /* ---- Weights --------------------------------------------------- */
+  --fw-regular:           400;
+  --fw-medium:            600;
+  --fw-bold:              700;
+  --fw-heavy:             800;
+
+  /* ---- Tracking / leading --------------------------------------- */
+  --tracking-nav:         0.08em;   /* uppercase nav links          */
+  --tracking-eyebrow:     0.12em;
+  --leading-tight:        1.2;
+  --leading-snug:         1.35;
+  --leading-body:         1.55;
+  --leading-loose:        1.7;
+
+  /* ---- Spacing scale (4px base) --------------------------------- */
+  --space-0:              0;
+  --space-1:              4px;
+  --space-2:              8px;
+  --space-3:              12px;
+  --space-4:              16px;
+  --space-5:              20px;
+  --space-6:              24px;
+  --space-8:              32px;
+  --space-10:             40px;
+  --space-12:             48px;
+  --space-16:             64px;
+  --space-20:             80px;
+  --space-24:             96px;
+
+  /* ---- Radius ---------------------------------------------------- */
+  --radius-none:          0;
+  --radius-xs:            2px;       /* form fields, tile cards     */
+  --radius-sm:            4px;       /* default button radius        */
+  --radius-md:            6px;       /* pill tabs                    */
+  --radius-pill:          999px;     /* "MEMBERSHIP" pill            */
+
+  /* ---- Borders weights ------------------------------------------ */
+  --bw-hair:              1px;
+  --bw-rule:              2px;       /* outlined buttons + red rule */
+  --bw-thick:             3px;
+
+  /* ---- Shadows --------------------------------------------------- */
+  --shadow-none:          0 0 0 rgba(0,0,0,0);
+  --shadow-card:          0 1px 2px rgba(15, 30, 55, 0.06);
+  --shadow-tile:          0 2px 6px rgba(15, 30, 55, 0.08);
+  --shadow-elev:          0 8px 24px rgba(15, 30, 55, 0.12);
+  --shadow-modal:         0 24px 48px rgba(15, 30, 55, 0.22);
+
+  /* ---- Layout ---------------------------------------------------- */
+  --container-max:        1180px;
+  --container-narrow:     820px;
+  --gutter:               var(--space-6);
+
+  /* ---- Motion ---------------------------------------------------- */
+  --ease-standard:        cubic-bezier(0.2, 0.7, 0.2, 1);
+  --duration-fast:        120ms;
+  --duration-base:        180ms;
+  --duration-slow:        280ms;
+}
+
+/* =============================================================
+   Optional @font-face slots — drop Open Sans + Roboto Slab files
+   into /fonts and uncomment to bind the brand typeface. Until then
+   the system fallbacks above keep all previews rendering.
+   ============================================================= */
+/*
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/OpenSans-Regular.woff2") format("woff2");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/OpenSans-SemiBold.woff2") format("woff2");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Open Sans";
+  src: url("../fonts/OpenSans-Bold.woff2") format("woff2");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+*/
+
+/* =============================================================
+   Element baseline — tokens applied
+   ============================================================= */
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--naswa-link-blue);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  margin: 0 0 var(--space-3);
+}
+
+h1 { font-size: var(--fs-2xl); }
+h2 { font-size: var(--fs-xl); }
+h3 { font-size: var(--fs-lg); }
+h4 { font-size: var(--fs-md); color: var(--naswa-subhead-red); }
+h5 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: var(--tracking-eyebrow); color: var(--muted); }
+
+a {
+  color: var(--naswa-link-blue);
+  text-decoration: none;
+  transition: color var(--duration-base) var(--ease-standard);
+}
+a:hover { color: var(--naswa-link-blue-hover); text-decoration: underline; }
+
+p { margin: 0 0 var(--space-4); }
+
+/* =============================================================
+   Component primitives — opt-in classes for previews + ui_kits
+   ============================================================= */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  border-radius: var(--radius-sm);
+  border: var(--bw-rule) solid transparent;
+  cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard),
+              color var(--duration-base) var(--ease-standard),
+              border-color var(--duration-base) var(--ease-standard);
+}
+.btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--naswa-link-blue) 40%, transparent);
+  outline-offset: 2px;
+}
+.btn--primary {
+  background: var(--naswa-cta-blue);
+  color: var(--on-navy);
+  border-color: var(--naswa-cta-blue);
+}
+.btn--primary:hover { background: var(--naswa-cta-blue-hover); border-color: var(--naswa-cta-blue-hover); }
+.btn--outline {
+  background: transparent;
+  color: var(--naswa-cta-blue);
+  border-color: var(--naswa-cta-blue);
+}
+.btn--outline:hover { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); }
+.btn--danger {
+  background: var(--naswa-red);
+  color: var(--on-red);
+  border-color: var(--naswa-red);
+}
+.btn--danger:hover { background: var(--naswa-red-deep); border-color: var(--naswa-red-deep); }
+.btn--pill {
+  border-radius: var(--radius-pill);
+  text-transform: uppercase;
+  font-size: var(--fs-xs);
+  letter-spacing: var(--tracking-nav);
+  font-weight: var(--fw-bold);
+  padding: 8px 16px;
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--naswa-navy-ink);
+  border-color: var(--border);
+}
+.btn--ghost:hover { background: var(--surface-tint); }
+
+/* Form fields */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+}
+.field__label {
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  color: var(--fg-strong);
+}
+.field__label .req { color: var(--naswa-red); margin-left: 2px; }
+.field__input,
+.field__select,
+.field__textarea {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  padding: 10px 12px;
+  border: var(--bw-hair) solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+  color: var(--fg);
+  transition: border-color var(--duration-base) var(--ease-standard),
+              box-shadow var(--duration-base) var(--ease-standard);
+}
+.field__input:focus,
+.field__select:focus,
+.field__textarea:focus {
+  outline: none;
+  border-color: var(--naswa-link-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--naswa-link-blue) 18%, transparent);
+}
+
+/* Site chrome */
+.naswa-topbar { background: var(--naswa-navy); color: var(--on-navy); }
+.naswa-footer { background: var(--naswa-navy); color: var(--on-navy); }
+.naswa-nav-link {
+  color: var(--naswa-navy-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-nav);
+}
+.naswa-nav-link[aria-current="page"] { color: var(--naswa-link-blue); border-bottom: 2px solid var(--naswa-link-blue); }
+
+/* Tile card (EXPLORE/SHARE/FOLLOW pattern) */
+.tile {
+  background: var(--surface-card);
+  border-radius: var(--radius-xs);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.tile__eyebrow {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--naswa-red-rule);
+}
+.tile__body { color: var(--fg); font-size: var(--fs-sm); margin: 0; }
+
+/* Affiliate divider (red rule + centered label) */
+.rule-label {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--naswa-red-rule);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  text-transform: none;
+}
+.rule-label::before,
+.rule-label::after {
+  content: "";
+  height: 1px;
+  background: var(--naswa-red-rule);
+}
+
+/* Calendar event chip */
+.event-chip {
+  display: block;
+  background: var(--surface-event);
+  color: var(--on-navy);
+  padding: 4px 6px;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+  border-radius: 2px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.event-chip--alt { background: var(--surface-event-alt); }
+
+/* Floating chat bubble (red circle bottom right) */
+.chat-fab {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--naswa-red);
+  color: var(--on-red);
+  display: grid;
+  place-items: center;
+  box-shadow: var(--shadow-elev);
+  border: 0;
+  cursor: pointer;
+}

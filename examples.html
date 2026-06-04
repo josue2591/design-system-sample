@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Examples — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  /* ===== Reuse component primitives, scoped to examples ===== */
+  .ex-btn { display: inline-flex; align-items: center; gap: var(--naswa-space-2); padding: 10px 18px; font-family: var(--naswa-font-body); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-medium); border-radius: var(--naswa-radius-sm); border: var(--naswa-bw-rule) solid transparent; cursor: pointer; line-height: 1.2; }
+  .ex-btn--primary { background: var(--naswa-cta-blue); color: var(--naswa-on-navy); border-color: var(--naswa-cta-blue); }
+  .ex-btn--primary:hover { background: var(--naswa-cta-blue-hover); border-color: var(--naswa-cta-blue-hover); }
+  .ex-btn--outline { background: transparent; color: var(--naswa-cta-blue); border-color: var(--naswa-cta-blue); }
+  .ex-btn--outline:hover { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); }
+  .ex-btn--ghost { background: transparent; color: var(--naswa-navy-ink); border-color: var(--naswa-border); }
+  .ex-btn--ghost:hover { background: var(--naswa-surface-tint); }
+  .ex-btn--pill { border-radius: var(--naswa-radius-pill); text-transform: uppercase; font-size: var(--naswa-fs-xs); letter-spacing: var(--naswa-tracking-nav); font-weight: var(--naswa-fw-bold); padding: 8px 16px; }
+
+  .ex-field { display: flex; flex-direction: column; gap: 4px; }
+  .ex-label { font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); }
+  .ex-label .req { color: var(--naswa-red); margin-left: 2px; }
+  .ex-input, .ex-select, .ex-textarea { font-family: var(--naswa-font-body); font-size: var(--naswa-fs-base); padding: 10px 12px; border: var(--naswa-bw-hair) solid var(--naswa-border); border-radius: var(--naswa-radius-xs); background: var(--naswa-surface); color: var(--naswa-fg); }
+  .ex-input:focus, .ex-select:focus, .ex-textarea:focus { outline: none; border-color: var(--naswa-link-blue); box-shadow: 0 0 0 3px color-mix(in srgb, var(--naswa-link-blue) 18%, transparent); }
+  .ex-textarea { min-height: 100px; resize: vertical; }
+
+  /* ===== Example frame ===== */
+  .example { border: var(--naswa-bw-hair) solid var(--naswa-border); margin-bottom: var(--naswa-space-12); overflow: hidden; }
+  .example__bar { background: var(--naswa-fg-strong); color: var(--naswa-on-navy); padding: 10px 16px; display: flex; gap: 8px; align-items: center; font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); }
+  .example__dot { width: 10px; height: 10px; border-radius: 50%; background: var(--naswa-muted-soft); }
+  .example__dot--r { background: #ff5f57; }
+  .example__dot--y { background: #febc2e; }
+  .example__dot--g { background: #28c840; }
+  .example__url { margin-left: var(--naswa-space-3); opacity: 0.7; }
+  .example__frame { background: var(--naswa-bg); }
+
+  /* ===== EXAMPLE A — Library dashboard ===== */
+  .lib-topbar { background: var(--naswa-navy); color: var(--naswa-on-navy); padding: 10px 24px; display: flex; align-items: center; gap: var(--naswa-space-4); font-size: var(--naswa-fs-xs); }
+  .lib-search { flex: 1; max-width: 260px; padding: 6px 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: var(--naswa-radius-sm); color: rgba(255,255,255,.85); }
+  .lib-pills { display: flex; gap: 6px; }
+  .lib-pill { padding: 6px 14px; border-radius: var(--naswa-radius-pill); font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); font-size: var(--naswa-fs-xxs); }
+  .lib-pill--ghost { background: transparent; color: var(--naswa-on-navy); border: 1px solid rgba(255,255,255,.4); }
+  .lib-pill--red { background: var(--naswa-red); color: var(--naswa-on-red); border: 1px solid var(--naswa-red); }
+
+  .lib-masthead { background: var(--naswa-surface); padding: var(--naswa-space-5) var(--naswa-space-6); border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); display: flex; align-items: center; gap: var(--naswa-space-6); }
+  .lib-mark { width: 56px; height: 56px; border: var(--naswa-bw-rule) solid var(--naswa-navy); display: grid; place-items: center; color: var(--naswa-navy); font-family: var(--naswa-font-display); font-weight: var(--naswa-fw-heavy); font-size: 14px; line-height: 1; text-align: center; }
+  .lib-mark span { display: block; font-size: 16px; }
+  .lib-mark .r2 { color: var(--naswa-red); font-size: 18px; margin-top: 1px; }
+  .lib-org { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); line-height: 1.3; max-width: 220px; }
+  .lib-nav { margin-left: auto; display: flex; gap: var(--naswa-space-5); }
+  .lib-nav a { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-xs); font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); padding: 4px 0; border-bottom: var(--naswa-bw-rule) solid transparent; }
+  .lib-nav a[aria-current="page"] { color: var(--naswa-link-blue); border-bottom-color: var(--naswa-link-blue); }
+
+  .lib-crumb { padding: var(--naswa-space-5) var(--naswa-space-6) 0; color: var(--naswa-muted); font-size: var(--naswa-fs-sm); }
+  .lib-title { padding: var(--naswa-space-3) var(--naswa-space-6) var(--naswa-space-5); }
+  .lib-title h1 { color: var(--naswa-link-blue); font-size: var(--naswa-fs-2xl); font-weight: var(--naswa-fw-bold); margin: 0; }
+
+  .lib-subnav { display: flex; gap: var(--naswa-space-3); padding: 0 var(--naswa-space-6) var(--naswa-space-6); flex-wrap: wrap; }
+  .lib-subnav button { padding: 8px 16px; border: var(--naswa-bw-rule) solid var(--naswa-cta-blue); background: transparent; color: var(--naswa-cta-blue); border-radius: var(--naswa-radius-md); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); cursor: pointer; font-family: var(--naswa-font-body); }
+  .lib-subnav button[aria-current="page"] { background: var(--naswa-navy); color: var(--naswa-on-navy); border-color: var(--naswa-navy); }
+
+  .lib-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--naswa-space-4); padding: 0 var(--naswa-space-6) var(--naswa-space-6); }
+  @media (max-width: 860px) { .lib-grid { grid-template-columns: 1fr; } }
+  .lib-tile { background: var(--naswa-surface-card); padding: var(--naswa-space-5); display: flex; flex-direction: column; gap: var(--naswa-space-3); border-radius: var(--naswa-radius-xs); }
+  .lib-tile__eb { font-size: var(--naswa-fs-xs); font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: var(--naswa-tracking-eyebrow); color: var(--naswa-red-rule); }
+  .lib-tile__h { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); }
+  .lib-tile__b { color: var(--naswa-fg); font-size: var(--naswa-fs-sm); flex: 1; }
+
+  .lib-table { padding: 0 var(--naswa-space-6) var(--naswa-space-6); }
+  .lib-table h3 { color: var(--naswa-link-blue); font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-3); }
+  .lib-table table { width: 100%; border-collapse: collapse; font-size: var(--naswa-fs-sm); }
+  .lib-table th, .lib-table td { padding: 10px 12px; border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); text-align: left; }
+  .lib-table th { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); background: var(--naswa-surface-tint); }
+  .lib-table td.mono { font-family: var(--naswa-font-mono); font-variant-numeric: tabular-nums; }
+  .lib-table tr:hover td { background: var(--naswa-surface-tint); }
+  .lib-table a { color: var(--naswa-link-blue); }
+  .lib-pillbadge { display: inline-block; padding: 2px 8px; border-radius: var(--naswa-radius-xs); font-family: var(--naswa-font-mono); font-size: 10px; font-weight: var(--naswa-fw-bold); text-transform: uppercase; letter-spacing: 0.06em; }
+  .lib-pillbadge--pub { background: color-mix(in srgb, var(--naswa-success) 12%, var(--naswa-surface)); color: var(--naswa-success); border: 1px solid color-mix(in srgb, var(--naswa-success) 30%, transparent); }
+  .lib-pillbadge--rev { background: color-mix(in srgb, var(--naswa-info) 12%, var(--naswa-surface)); color: var(--naswa-link-blue-hover); border: 1px solid color-mix(in srgb, var(--naswa-info) 30%, transparent); }
+
+  /* affiliates rule */
+  .lib-affiliates { padding: var(--naswa-space-6); }
+  .lib-affiliates__rule { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--naswa-space-4); color: var(--naswa-red-rule); font-weight: var(--naswa-fw-bold); font-size: var(--naswa-fs-sm); }
+  .lib-affiliates__rule::before, .lib-affiliates__rule::after { content: ""; height: 1px; background: var(--naswa-red-rule); }
+
+  /* navy footer */
+  .lib-foot { background: var(--naswa-navy); color: var(--naswa-on-navy); padding: var(--naswa-space-6); display: flex; justify-content: space-between; align-items: center; font-size: var(--naswa-fs-xs); }
+  .lib-foot a { color: var(--naswa-on-navy); }
+
+  /* ===== EXAMPLE B — Contact form ===== */
+  .ct-frame { background: var(--naswa-bg); }
+  .ct-head { padding: var(--naswa-space-6); border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); }
+  .ct-head h1 { color: var(--naswa-link-blue); font-size: var(--naswa-fs-2xl); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-2); }
+  .ct-head p { color: var(--naswa-fg); font-size: var(--naswa-fs-md); max-width: 64ch; margin: 0; }
+  .ct-body { display: grid; grid-template-columns: 2fr 1fr; gap: var(--naswa-space-8); padding: var(--naswa-space-6); align-items: start; }
+  @media (max-width: 860px) { .ct-body { grid-template-columns: 1fr; } }
+  .ct-form { display: grid; grid-template-columns: 1fr 1fr; gap: var(--naswa-space-4); }
+  .ct-form .ct-full { grid-column: 1 / -1; }
+  .ct-sub { color: var(--naswa-subhead-red); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-3); grid-column: 1 / -1; }
+  .ct-actions { grid-column: 1 / -1; display: flex; gap: var(--naswa-space-3); align-items: center; margin-top: var(--naswa-space-3); }
+  .ct-confirm { color: var(--naswa-success); font-size: var(--naswa-fs-sm); font-weight: var(--naswa-fw-bold); display: none; align-items: center; gap: 6px; }
+  .ct-confirm.is-shown { display: inline-flex; }
+  .ct-aside { background: var(--naswa-surface-tint); padding: var(--naswa-space-5); }
+  .ct-aside h3 { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-3); }
+  .ct-aside ul { list-style: none; display: flex; flex-direction: column; gap: var(--naswa-space-2); font-size: var(--naswa-fs-sm); color: var(--naswa-fg); }
+  .ct-aside ul li::before { content: "—  "; color: var(--naswa-muted); }
+
+  /* ===== EXAMPLE C — Program hero block ===== */
+  .hero-wrap { background: var(--naswa-bg); padding: 0; }
+  .hero-band { background: var(--naswa-navy); color: var(--naswa-on-navy); padding: var(--naswa-space-12) var(--naswa-space-6); display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--naswa-space-10); align-items: center; }
+  @media (max-width: 860px) { .hero-band { grid-template-columns: 1fr; } }
+  .hero-band .eb { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); text-transform: uppercase; letter-spacing: var(--naswa-tracking-eyebrow); color: rgba(255,255,255,.7); margin-bottom: var(--naswa-space-3); }
+  .hero-band h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.15; margin: 0 0 var(--naswa-space-3); color: var(--naswa-on-navy); }
+  .hero-band p { font-size: var(--naswa-fs-md); color: rgba(255,255,255,.85); max-width: 60ch; margin: 0 0 var(--naswa-space-5); }
+  .hero-band .actions { display: flex; gap: var(--naswa-space-3); flex-wrap: wrap; }
+  .hero-band .ex-btn--primary { background: var(--naswa-cta-blue); border-color: var(--naswa-cta-blue); }
+  .hero-band .ex-btn--outline { background: transparent; color: var(--naswa-on-navy); border-color: rgba(255,255,255,.5); }
+  .hero-band .ex-btn--outline:hover { background: rgba(255,255,255,.08); }
+
+  .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid rgba(255,255,255,.18); }
+  .hero-stat { padding: var(--naswa-space-5); border-right: 1px solid rgba(255,255,255,.18); border-bottom: 1px solid rgba(255,255,255,.18); }
+  .hero-stat:nth-child(2n) { border-right: 0; }
+  .hero-stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .hero-stat .num { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-2xl); font-weight: var(--naswa-fw-bold); font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 4px; }
+  .hero-stat .lbl { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xxs); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); color: rgba(255,255,255,.65); }
+  .hero-stat .src { font-family: var(--naswa-font-mono); font-size: 10px; color: rgba(255,255,255,.5); margin-top: 4px; }
+
+  .hero-programs { padding: var(--naswa-space-10) var(--naswa-space-6); }
+  .hero-programs h2 { color: var(--naswa-link-blue); font-size: var(--naswa-fs-xl); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-2); }
+  .hero-programs__sub { color: var(--naswa-subhead-red); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); margin: 0 0 var(--naswa-space-6); }
+  .hero-programs__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--naswa-space-4); }
+  @media (max-width: 960px) { .hero-programs__grid { grid-template-columns: repeat(2, 1fr); } }
+  .hp-tile { background: var(--naswa-surface); border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-5); display: flex; flex-direction: column; gap: var(--naswa-space-3); }
+  .hp-tile__ico { width: 44px; height: 44px; background: var(--naswa-navy); display: grid; place-items: center; color: var(--naswa-on-navy); }
+  .hp-tile__ico--r { background: var(--naswa-red); }
+  .hp-tile__h { color: var(--naswa-navy-ink); font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); }
+  .hp-tile__b { color: var(--naswa-muted); font-size: var(--naswa-fs-sm); }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main site-main--wide">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">06 · examples</div>
+    <h1 class="site-page-title">Composed screens</h1>
+    <p class="site-page-lede">Three real surfaces, assembled from tokens and components only. The Library dashboard exercises the full chrome; the contact form exercises inputs and validation; the program hero exercises the navy band with cited stats.</p>
+  </header>
+
+  <!-- ============ EXAMPLE A — LIBRARY DASHBOARD ============ -->
+  <article class="example">
+    <header class="example__bar">
+      <span class="example__dot example__dot--r"></span>
+      <span class="example__dot example__dot--y"></span>
+      <span class="example__dot example__dot--g"></span>
+      <span class="example__url">naswa.org / library / dashboard</span>
+    </header>
+    <div class="example__frame">
+
+      <div class="lib-topbar">
+        <input class="lib-search" placeholder="Search the Library…" aria-label="Search" />
+        <span style="flex:1"></span>
+        <span class="lib-pills">
+          <span class="lib-pill lib-pill--ghost">MEMBERSHIP</span>
+          <span class="lib-pill lib-pill--red">LOGIN</span>
+        </span>
+      </div>
+
+      <div class="lib-masthead">
+        <div class="lib-mark"><span>NASWA</span><span class="r2">90</span></div>
+        <div class="lib-org">The National Association of State Workforce Agencies</div>
+        <nav class="lib-nav" aria-label="Primary">
+          <a href="#">About</a>
+          <a href="#">Policy &amp; Advocacy</a>
+          <a href="#" aria-current="page">Programs</a>
+          <a href="#">Partner with Us</a>
+          <a href="#">Meetings</a>
+          <a href="#">Resources</a>
+        </nav>
+      </div>
+
+      <div class="lib-crumb">Home / Programs / <strong style="color:var(--naswa-fg-strong)">NASWA Library</strong></div>
+      <div class="lib-title"><h1>NASWA Library</h1></div>
+
+      <div class="lib-subnav" role="tablist" aria-label="Program">
+        <button type="button" aria-current="page">Library</button>
+        <button type="button">Learning</button>
+        <button type="button">Integrity Center</button>
+        <button type="button">UI ICON</button>
+      </div>
+
+      <div class="lib-grid">
+        <div class="lib-tile"><span class="lib-tile__eb">EXPLORE</span><span class="lib-tile__h">Search resources</span><p class="lib-tile__b">2,412 artefacts contributed by member agencies. Filter by state, topic, and document type.</p><button class="ex-btn ex-btn--primary" type="button">Visit the Library</button></div>
+        <div class="lib-tile"><span class="lib-tile__eb">SHARE</span><span class="lib-tile__h">Submit a Resource</span><p class="lib-tile__b">Contribute your state's policies, RFPs, or technical documentation for member review.</p><button class="ex-btn ex-btn--primary" type="button">Submit Resource</button></div>
+        <div class="lib-tile"><span class="lib-tile__eb">FOLLOW</span><span class="lib-tile__h">Library digest</span><p class="lib-tile__b">Monthly summary of newly added artefacts and curator notes from the State Engagement Team.</p><button class="ex-btn ex-btn--primary" type="button">Subscribe</button></div>
+      </div>
+
+      <div class="lib-table">
+        <h3>Recently added artefacts</h3>
+        <table>
+          <thead><tr><th>Title</th><th>State</th><th>Topic</th><th>Added</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">UI Claim Adjudication Playbook (v3)</a></td><td>Texas</td><td>UI Integrity</td><td class="mono">04/18/2026</td><td><span class="lib-pillbadge lib-pillbadge--pub">Published</span></td></tr>
+            <tr><td><a href="#">Plain-Language Determination Letter Templates</a></td><td>Washington</td><td>Behavioral Insights</td><td class="mono">04/17/2026</td><td><span class="lib-pillbadge lib-pillbadge--pub">Published</span></td></tr>
+            <tr><td><a href="#">Veteran Reemployment — Field Guide</a></td><td>Virginia</td><td>Workforce Programs</td><td class="mono">04/15/2026</td><td><span class="lib-pillbadge lib-pillbadge--rev">In review</span></td></tr>
+            <tr><td><a href="#">Wage-and-Hour Audit Checklist</a></td><td>New York</td><td>Labor Standards</td><td class="mono">04/12/2026</td><td><span class="lib-pillbadge lib-pillbadge--pub">Published</span></td></tr>
+            <tr><td><a href="#">RFP — UI Claimant Outreach Pilot</a></td><td>Oregon</td><td>UI Integrity</td><td class="mono">04/11/2026</td><td><span class="lib-pillbadge lib-pillbadge--rev">In review</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="lib-affiliates">
+        <div class="lib-affiliates__rule"><span>NASWA Affiliates</span></div>
+      </div>
+
+      <footer class="lib-foot">
+        <div>444 N. Capitol St NW, Suite 142 · Washington, DC · <a href="#">naswa@naswa.org</a></div>
+        <div>© 2026 NASWA</div>
+      </footer>
+
+    </div>
+  </article>
+
+  <!-- ============ EXAMPLE B — CONTACT FORM ============ -->
+  <article class="example">
+    <header class="example__bar">
+      <span class="example__dot example__dot--r"></span>
+      <span class="example__dot example__dot--y"></span>
+      <span class="example__dot example__dot--g"></span>
+      <span class="example__url">naswa.org / contact-us</span>
+    </header>
+    <div class="example__frame ct-frame">
+
+      <header class="ct-head">
+        <h1>Contact Us</h1>
+        <p>Reach the NASWA office for member services, program inquiries, and federal-partner correspondence. Required fields marked <span style="color:var(--naswa-red);font-weight:var(--naswa-fw-bold)">*</span>.</p>
+      </header>
+
+      <div class="ct-body">
+
+        <form class="ct-form" id="contact-form" novalidate>
+          <h2 class="ct-sub">Don't Reinvent the Wheel — get to the right desk</h2>
+
+          <div class="ex-field"><label class="ex-label" for="cf-name">First name <span class="req">*</span></label><input class="ex-input" id="cf-name" name="firstName" required /></div>
+          <div class="ex-field"><label class="ex-label" for="cf-last">Last name <span class="req">*</span></label><input class="ex-input" id="cf-last" name="lastName" required /></div>
+
+          <div class="ex-field"><label class="ex-label" for="cf-email">Agency email <span class="req">*</span></label><input class="ex-input" id="cf-email" name="email" type="email" required placeholder="dir.policy@workforce.gov" /></div>
+          <div class="ex-field"><label class="ex-label" for="cf-phone">Phone</label><input class="ex-input" id="cf-phone" name="phone" type="tel" placeholder="(202) 555-0114" /></div>
+
+          <div class="ex-field"><label class="ex-label" for="cf-agency">State agency <span class="req">*</span></label><input class="ex-input" id="cf-agency" name="agency" required placeholder="e.g. Texas Workforce Commission" /></div>
+          <div class="ex-field">
+            <label class="ex-label" for="cf-topic">Topic <span class="req">*</span></label>
+            <select class="ex-select" id="cf-topic" name="topic" required>
+              <option value="">Select a topic…</option>
+              <option>Library — submit a resource</option>
+              <option>UI Integrity Center</option>
+              <option>UI ICON</option>
+              <option>NASWA Learning</option>
+              <option>Membership &amp; affiliates</option>
+              <option>Policy &amp; Advocacy</option>
+            </select>
+          </div>
+
+          <div class="ex-field ct-full"><label class="ex-label" for="cf-msg">Message <span class="req">*</span></label><textarea class="ex-textarea" id="cf-msg" name="message" required placeholder="Add context for the right desk — Subcommittee, hearing, or program area."></textarea></div>
+
+          <div class="ct-actions">
+            <button class="ex-btn ex-btn--primary" type="submit">Send message</button>
+            <button class="ex-btn ex-btn--ghost" type="reset">Reset</button>
+            <span class="ct-confirm" id="cf-confirm">✓ Sent — confirmation sent to your agency email.</span>
+          </div>
+        </form>
+
+        <aside class="ct-aside">
+          <h3>Direct contacts</h3>
+          <ul>
+            <li>Member services · <a href="#">naswa@naswa.org</a></li>
+            <li>UI Integrity Center · <a href="#">integrity@naswa.org</a></li>
+            <li>Press · <a href="#">press@naswa.org</a></li>
+            <li>Federal partners · <a href="#">federal@naswa.org</a></li>
+          </ul>
+        </aside>
+
+      </div>
+
+    </div>
+  </article>
+
+  <!-- ============ EXAMPLE C — PROGRAM HERO ============ -->
+  <article class="example">
+    <header class="example__bar">
+      <span class="example__dot example__dot--r"></span>
+      <span class="example__dot example__dot--y"></span>
+      <span class="example__dot example__dot--g"></span>
+      <span class="example__url">naswa.org / integrity-center</span>
+    </header>
+    <div class="example__frame hero-wrap">
+
+      <section class="hero-band">
+        <div>
+          <div class="eb">UI Integrity Center · Program</div>
+          <h1>Cross-state collaboration on claim review, data matching, and field engagement.</h1>
+          <p>The UI Integrity Center is a NASWA-operated program supporting all 50 state workforce agencies, D.C., and U.S. territories. The Center runs a State Engagement Team, the Integrity Data Hub, and Behavioral Insights research.</p>
+          <div class="actions">
+            <a class="ex-btn ex-btn--primary" href="#">Visit the Center</a>
+            <a class="ex-btn ex-btn--outline" href="#">Read the program brief</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="Program scope">
+          <div class="hero-stat"><div class="num">53</div><div class="lbl">Member agencies</div><div class="src">source: NASWA member roster</div></div>
+          <div class="hero-stat"><div class="num">4</div><div class="lbl">Core capabilities</div><div class="src">source: program charter</div></div>
+          <div class="hero-stat"><div class="num">2,412</div><div class="lbl">Library artefacts</div><div class="src">source: Library index</div></div>
+          <div class="hero-stat"><div class="num">90</div><div class="lbl">Years of NASWA</div><div class="src">source: anniversary masthead</div></div>
+        </div>
+      </section>
+
+      <section class="hero-programs">
+        <h2>Capabilities</h2>
+        <h4 class="hero-programs__sub">Don't Reinvent the Wheel</h4>
+        <div class="hero-programs__grid">
+          <div class="hp-tile"><div class="hp-tile__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V8l7-5 7 5v13"/></svg></div><div class="hp-tile__h">State Engagement Team</div><div class="hp-tile__b">Field support for state UI integrity work.</div></div>
+          <div class="hp-tile"><div class="hp-tile__ico hp-tile__ico--r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M3 8h18M8 4v16"/></svg></div><div class="hp-tile__h">Integrity Data Hub</div><div class="hp-tile__b">Cross-state matching for claim review.</div></div>
+          <div class="hp-tile"><div class="hp-tile__ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg></div><div class="hp-tile__h">Behavioral Insights</div><div class="hp-tile__b">Plain-language nudge research for claimant comms.</div></div>
+          <div class="hp-tile"><div class="hp-tile__ico hp-tile__ico--r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4"/></svg></div><div class="hp-tile__h">NASWA Library</div><div class="hp-tile__b">Canonical reference for member practice.</div></div>
+        </div>
+      </section>
+
+    </div>
+  </article>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">examples · 3 composed surfaces</div>
+  </div>
+</footer>
+
+<script>
+  // Library subnav switching
+  document.querySelectorAll('.lib-subnav').forEach(group => {
+    const btns = group.querySelectorAll('button');
+    btns.forEach(b => b.addEventListener('click', () => {
+      btns.forEach(x => x.removeAttribute('aria-current'));
+      b.setAttribute('aria-current', 'page');
+    }));
+  });
+
+  // Contact form
+  const form = document.getElementById('contact-form');
+  const confirm = document.getElementById('cf-confirm');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const required = form.querySelectorAll('[required]');
+    let ok = true;
+    required.forEach(el => {
+      if (!el.value.trim()) {
+        el.style.borderColor = 'var(--naswa-red)';
+        el.style.boxShadow = '0 0 0 3px color-mix(in srgb, var(--naswa-red) 16%, transparent)';
+        ok = false;
+      } else {
+        el.style.borderColor = '';
+        el.style.boxShadow = '';
+      }
+    });
+    if (ok) {
+      confirm.classList.add('is-shown');
+      setTimeout(() => confirm.classList.remove('is-shown'), 4000);
+    }
+  });
+  form.addEventListener('reset', () => {
+    form.querySelectorAll('input, select, textarea').forEach(el => { el.style.borderColor = ''; el.style.boxShadow = ''; });
+    confirm.classList.remove('is-shown');
+  });
+</script>
+
+</body>
+</html>

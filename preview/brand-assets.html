@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Brand Assets — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; max-width: 1180px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+    .asset { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+    .asset__frame { background: var(--surface-tint); padding: 0; display: grid; place-items: center; min-height: 180px; }
+    .asset__frame img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: contain; background: white; }
+    .asset__meta { padding: 14px 16px; }
+    .asset__name { font-family: var(--font-mono); font-size: 12px; color: var(--fg-strong); font-weight: 700; }
+    .asset__role { color: var(--muted); font-size: 13px; margin-top: 4px; }
+    .css-mark { background: url("../build/brand-header-mark.png") center/cover no-repeat; height: 140px; }
+  </style>
+</head>
+<body>
+  <h1>Brand assets</h1>
+  <p class="lede">Real preserved files from <code>build/</code> and <code>assets/</code>. These are the raw page captures from naswa.org and the NASWA Constant Contact newsletter that anchor the design system. Future agents should derive logo, photo, and editorial decisions from these references rather than inventing marks.</p>
+
+  <div class="grid">
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-header-mark.png" alt="NASWA90 wordmark + navy header band from the login page" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-header-mark.png</div>
+        <div class="asset__role">NASWA90 wordmark + navy utility bar + main nav. Source for header structure and logo crop.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-program-hero.png" alt="UI Interstate Connection Network US map hero" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-program-hero.png</div>
+        <div class="asset__role">UI ICON program. Source for program-page hero treatment (full-bleed navy map illustration).</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-library.png" alt="NASWA Library page with EXPLORE/SHARE/FOLLOW tile triplet" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-library.png</div>
+        <div class="asset__role">NASWA Library. Source for tile triplet, "Don't Reinvent the Wheel!" subhead, blue page title.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-events-calendar.png" alt="April 2026 events calendar with navy event chips" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-events-calendar.png</div>
+        <div class="asset__role">Events Calendar. Source for navy event chips, calendar controls, density rhythm.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-newsletter-masthead.png" alt="NASWA April 2026 newsletter masthead — 90 Years, We Fought for Jobs" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-newsletter-masthead.png</div>
+        <div class="asset__role">Constant Contact newsletter. Source for anniversary masthead, red-white-blue triple rule, display type.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../build/brand-affiliates-grid.png" alt="NASWA Affiliates page with affiliate logo grid" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">build/brand-affiliates-grid.png</div>
+        <div class="asset__role">Affiliates band. Source for affiliate grid layout, "NASWA Affiliates" red-rule label, paginator dots.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame"><img src="../assets/logo-naswa.png" alt="NASWA logo alias (from assets/)" /></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">assets/logo-naswa.png</div>
+        <div class="asset__role">Convenience alias to the canonical mark at build/brand-header-mark.png.</div>
+      </figcaption>
+    </figure>
+
+    <figure class="asset" style="margin: 0;">
+      <div class="asset__frame css-mark" role="img" aria-label="NASWA header mark rendered via CSS url() background"></div>
+      <figcaption class="asset__meta">
+        <div class="asset__name">CSS background reference</div>
+        <div class="asset__role"><code>background: url("../build/brand-header-mark.png")</code> — proves the file resolves through CSS as well as &lt;img&gt;.</div>
+      </figcaption>
+    </figure>
+  </div>
+</body>
+</html>

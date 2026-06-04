@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "NASWA — Programs homepage (live artifact)",
+  "entry": "naswa-homepage.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-06-04T15:48:06.311Z",
+  "updatedAt": "2026-06-04T15:48:06.314Z",
+  "designSystemId": "user:the-national-association-of-design-system",
+  "metadata": {
+    "identifier": "naswa-homepage",
+    "artifactType": "text/html",
+    "inferred": false
+  }
+}

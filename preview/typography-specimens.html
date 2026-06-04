@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Typography · Specimens — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; max-width: 980px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    section { margin-bottom: 40px; border-top: 1px solid var(--divider-faint); padding-top: 20px; }
+    .step { display: grid; grid-template-columns: 120px 1fr; gap: 20px; align-items: baseline; padding: 10px 0; border-bottom: 1px dashed var(--divider-faint); }
+    .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+    .meta b { color: var(--fg-strong); font-weight: var(--fw-bold); display: block; font-family: var(--font-body); font-size: var(--fs-sm); margin-bottom: 2px; }
+    .specimen { color: var(--fg-strong); line-height: var(--leading-tight); }
+    .specimen.body { line-height: var(--leading-body); color: var(--fg); }
+    .nav { text-transform: uppercase; letter-spacing: var(--tracking-nav); font-weight: var(--fw-bold); color: var(--naswa-navy-ink); }
+    .eyebrow { text-transform: uppercase; letter-spacing: var(--tracking-eyebrow); font-weight: var(--fw-bold); color: var(--naswa-red-rule); }
+  </style>
+</head>
+<body>
+  <h1>Typography · Specimens</h1>
+  <p class="lede">Open Sans (with system fallback stack) across every captured naswa.org surface. Page titles and program labels in <strong>--naswa-link-blue</strong>; editorial subheads in <strong>--naswa-subhead-red</strong>. Body in <strong>--fg</strong> at 15px.</p>
+
+  <section>
+    <h2 style="color: var(--fg-strong); font-size: var(--fs-md);">Display scale</h2>
+    <div class="step"><div class="meta"><b>--fs-4xl</b>56px / 700</div><div class="specimen" style="font-size: 56px; font-weight: 700;">90 Years</div></div>
+    <div class="step"><div class="meta"><b>--fs-3xl</b>40px / 700</div><div class="specimen" style="font-size: 40px; font-weight: 700;">NASWA Newsletter — April 2026</div></div>
+    <div class="step"><div class="meta"><b>--fs-2xl</b>30px / 700, link-blue</div><div class="specimen" style="font-size: 30px; font-weight: 700; color: var(--naswa-link-blue);">Library</div></div>
+    <div class="step"><div class="meta"><b>--fs-xl</b>24px / 700, link-blue</div><div class="specimen" style="font-size: 24px; font-weight: 700; color: var(--naswa-link-blue);">UI Interstate Connection Network (UI ICON)</div></div>
+    <div class="step"><div class="meta"><b>--fs-lg</b>20px / 700</div><div class="specimen" style="font-size: 20px; font-weight: 700; color: var(--naswa-subhead-red);">Don't Reinvent the Wheel!</div></div>
+  </section>
+
+  <section>
+    <h2 style="color: var(--fg-strong); font-size: var(--fs-md);">Body scale</h2>
+    <div class="step"><div class="meta"><b>--fs-md</b>17px / 400</div><div class="specimen body" style="font-size: 17px;">Effective knowledge management gives state agencies the ability to leverage the workforce system's collective knowledge, expertise, and experiences.</div></div>
+    <div class="step"><div class="meta"><b>--fs-base</b>15px / 400</div><div class="specimen body" style="font-size: 15px;">The Library's three collections — Unemployment Insurance, Workforce Technology, and Behavioral Insights — house over 4,000 resources including presentations, toolkits, legislative analyses, templates, and more.</div></div>
+    <div class="step"><div class="meta"><b>--fs-sm</b>14px / 400, muted</div><div class="specimen body" style="font-size: 14px; color: var(--muted);">Note: To view UI IB Subcommittee information, a member login is required.</div></div>
+  </section>
+
+  <section>
+    <h2 style="color: var(--fg-strong); font-size: var(--fs-md);">UI text</h2>
+    <div class="step"><div class="meta"><b>nav-link</b>12px / 700, tracked</div><div class="specimen nav" style="font-size: 12px;">POLICY &amp; ADVOCACY</div></div>
+    <div class="step"><div class="meta"><b>eyebrow</b>11px / 700, tracked</div><div class="specimen eyebrow" style="font-size: 11px;">EXPLORE</div></div>
+    <div class="step"><div class="meta"><b>--fs-xs</b>12px / 400, muted</div><div class="specimen body" style="font-size: 12px; color: var(--muted);">Home / Library</div></div>
+    <div class="step"><div class="meta"><b>mono</b>JetBrains Mono</div><div class="specimen" style="font-family: var(--font-mono); font-size: 14px; color: var(--fg-strong);">Workforce ITSC Committee Meeting · 04/15/2026</div></div>
+  </section>
+
+  <section>
+    <h2 style="color: var(--fg-strong); font-size: var(--fs-md);">Weight ladder</h2>
+    <div style="font-size: 18px; line-height: 1.7;">
+      <div style="font-weight: 400;">Regular 400 — National Association of State Workforce Agencies</div>
+      <div style="font-weight: 600;">SemiBold 600 — National Association of State Workforce Agencies</div>
+      <div style="font-weight: 700;">Bold 700 — National Association of State Workforce Agencies</div>
+      <div style="font-weight: 800;">Heavy 800 — National Association of State Workforce Agencies</div>
+    </div>
+  </section>
+</body>
+</html>

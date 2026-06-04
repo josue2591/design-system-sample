@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Spacing · Shadows — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 40px; background: var(--surface-tint); max-width: 980px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; background: white; padding: 16px; border-radius: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; padding: 16px; }
+    .card { background: var(--surface); padding: 24px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
+    .card__name { font-family: var(--font-mono); font-size: 13px; color: var(--fg-strong); font-weight: var(--fw-bold); margin-bottom: 4px; }
+    .card__role { color: var(--muted); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Spacing · Shadows / elevations</h1>
+  <p class="lede">NASWA uses elevation sparingly. Cards rest on a hairline border with at most <code>--shadow-card</code>. Modals and the chat FAB use <code>--shadow-elev</code>. There is no neon glow / soft blur / colored shadow.</p>
+
+  <div class="grid">
+    <div class="card" style="box-shadow: var(--shadow-card);">
+      <div class="card__name">--shadow-card</div>
+      <div class="card__role">0 1px 2px / 6% navy. Default card resting state.</div>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-tile);">
+      <div class="card__name">--shadow-tile</div>
+      <div class="card__role">0 2px 6px / 8%. Hover for tile triplets.</div>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-elev);">
+      <div class="card__name">--shadow-elev</div>
+      <div class="card__role">0 8px 24px / 12%. Floating chat FAB, dropdowns.</div>
+    </div>
+    <div class="card" style="box-shadow: var(--shadow-modal);">
+      <div class="card__name">--shadow-modal</div>
+      <div class="card__role">0 24px 48px / 22%. Modal dialog overlay.</div>
+    </div>
+  </div>
+</body>
+</html>

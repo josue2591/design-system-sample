@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spacing &amp; layout — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  .spacing-row { display: grid; grid-template-columns: 110px 70px 1fr; gap: var(--naswa-space-4); align-items: center; padding: 8px 0; border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); }
+  .spacing-row:last-child { border-bottom: 0; }
+  .spacing-row .tok { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-link-blue); }
+  .spacing-row .val { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); font-variant-numeric: tabular-nums; }
+  .spacing-row .bar { height: 16px; background: var(--naswa-link-blue); display: block; }
+
+  .radius-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--naswa-space-3); }
+  .radius-card { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-4); display: flex; flex-direction: column; gap: var(--naswa-space-3); align-items: center; }
+  .radius-card .shape { width: 88px; height: 88px; background: var(--naswa-link-blue); border: 0; }
+  .radius-card .meta { text-align: center; }
+  .radius-card .tok { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-fg-strong); display: block; }
+  .radius-card .val { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+
+  .shadow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: var(--naswa-space-4); }
+  .shadow-card { background: var(--naswa-surface); padding: var(--naswa-space-6); text-align: center; min-height: 130px; display: flex; flex-direction: column; justify-content: center; }
+  .shadow-card .lbl { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-fg-strong); }
+  .shadow-card .val { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); margin-top: 6px; }
+  .shadow-pad { padding: var(--naswa-space-8); background: var(--naswa-surface-tint); }
+
+  .opacity-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--naswa-space-3); }
+  .opacity-card { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-4); text-align: center; }
+  .opacity-card .swatch { height: 60px; background: var(--naswa-navy); margin-bottom: var(--naswa-space-3); }
+  .opacity-card .tok { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-fg-strong); display: block; }
+  .opacity-card .val { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">03 · spacing &amp; layout</div>
+    <h1 class="site-page-title">Spacing &amp; layout</h1>
+    <p class="site-page-lede">A 4 px base unit. 13 spacing stops, 5 radii, 3 border weights, 5 elevations, container widths, and the 4 breakpoints NASWA member surfaces are designed against.</p>
+  </header>
+
+  <div class="site-layout">
+
+    <aside class="site-side" aria-label="On this page">
+      <div class="site-side__h">on this page</div>
+      <ul class="site-side__list">
+        <li><a class="site-side__link" href="#scale">Scale</a></li>
+        <li><a class="site-side__link" href="#layout">Layout &amp; container</a></li>
+        <li><a class="site-side__link" href="#bp">Breakpoints</a></li>
+        <li><a class="site-side__link" href="#radius">Radius</a></li>
+        <li><a class="site-side__link" href="#border">Border weights</a></li>
+        <li><a class="site-side__link" href="#shadow">Shadows</a></li>
+        <li><a class="site-side__link" href="#opacity">Opacity</a></li>
+      </ul>
+    </aside>
+
+    <div>
+
+      <section id="scale" class="site-section">
+        <h2 class="site-section__h">Scale</h2>
+        <p class="site-section__sub">4 px base. <code class="code-inline">--naswa-space-4</code> (16 px) is the standard stack; <code class="code-inline">--naswa-space-12</code> (48 px) is the default page-section gap.</p>
+        <div>
+          <div class="spacing-row"><span class="tok">--naswa-space-0</span><span class="val">0</span><span class="bar" style="width:0"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-1</span><span class="val">4 px</span><span class="bar" style="width:4px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-2</span><span class="val">8 px</span><span class="bar" style="width:8px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-3</span><span class="val">12 px</span><span class="bar" style="width:12px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-4</span><span class="val">16 px</span><span class="bar" style="width:16px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-5</span><span class="val">20 px</span><span class="bar" style="width:20px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-6</span><span class="val">24 px</span><span class="bar" style="width:24px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-8</span><span class="val">32 px</span><span class="bar" style="width:32px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-10</span><span class="val">40 px</span><span class="bar" style="width:40px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-12</span><span class="val">48 px</span><span class="bar" style="width:48px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-16</span><span class="val">64 px</span><span class="bar" style="width:64px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-20</span><span class="val">80 px</span><span class="bar" style="width:80px"></span></div>
+          <div class="spacing-row"><span class="tok">--naswa-space-24</span><span class="val">96 px</span><span class="bar" style="width:96px"></span></div>
+        </div>
+      </section>
+
+      <section id="layout" class="site-section">
+        <h2 class="site-section__h">Layout &amp; container</h2>
+        <table class="site-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--naswa-container-max</td><td class="mono">1180px</td><td>Standard page width — header, footer, content wells</td></tr>
+            <tr><td class="mono">--naswa-container-narrow</td><td class="mono">820px</td><td>Long-form policy text (Letters &amp; Testimony)</td></tr>
+            <tr><td class="mono">--naswa-gutter</td><td class="mono">24px</td><td>Page side gutter</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="bp" class="site-section">
+        <h2 class="site-section__h">Breakpoints</h2>
+        <table class="site-table">
+          <thead><tr><th>Token</th><th>Min-width</th><th>Behavior</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--naswa-bp-mobile</td><td class="mono">480px</td><td>Hit-target floor preserved; nav collapses to drawer</td></tr>
+            <tr><td class="mono">--naswa-bp-tablet</td><td class="mono">720px</td><td>Tiles collapse 3 → 2; calendar Month → List</td></tr>
+            <tr><td class="mono">--naswa-bp-laptop</td><td class="mono">960px</td><td>Full nav, 2-column splits enabled</td></tr>
+            <tr><td class="mono">--naswa-bp-desktop</td><td class="mono">1180px</td><td>Container hits max; tiles 3-up; nav 6-up</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="radius" class="site-section">
+        <h2 class="site-section__h">Radius</h2>
+        <p class="site-section__sub">NASWA reads as a federal/state property — radii stay low. Pills (<code class="code-inline">999px</code>) are reserved for MEMBERSHIP / LOGIN pills and the chat FAB.</p>
+        <div class="radius-grid">
+          <div class="radius-card"><div class="shape" style="border-radius:0"></div><div class="meta"><span class="tok">--naswa-radius-none</span><span class="val">0</span></div></div>
+          <div class="radius-card"><div class="shape" style="border-radius:2px"></div><div class="meta"><span class="tok">--naswa-radius-xs</span><span class="val">2px · form fields, tile cards</span></div></div>
+          <div class="radius-card"><div class="shape" style="border-radius:4px"></div><div class="meta"><span class="tok">--naswa-radius-sm</span><span class="val">4px · buttons (default)</span></div></div>
+          <div class="radius-card"><div class="shape" style="border-radius:6px"></div><div class="meta"><span class="tok">--naswa-radius-md</span><span class="val">6px · program pill tabs</span></div></div>
+          <div class="radius-card"><div class="shape" style="border-radius:999px"></div><div class="meta"><span class="tok">--naswa-radius-pill</span><span class="val">999px · MEMBERSHIP / LOGIN / FAB</span></div></div>
+        </div>
+      </section>
+
+      <section id="border" class="site-section">
+        <h2 class="site-section__h">Border weights</h2>
+        <table class="site-table">
+          <thead><tr><th>Token</th><th>Value</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">--naswa-bw-hair</td><td class="mono">1px</td><td>Default — every input, table cell, card edge</td></tr>
+            <tr><td class="mono">--naswa-bw-rule</td><td class="mono">2px</td><td>Outlined buttons, active tab underline, affiliate rule</td></tr>
+            <tr><td class="mono">--naswa-bw-thick</td><td class="mono">3px</td><td>Focus ring</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="shadow" class="site-section">
+        <h2 class="site-section__h">Shadows</h2>
+        <p class="site-section__sub">Used sparingly — NASWA prefers hairline borders over elevation. Modal and elev shadows reserved for dialogs and the chat FAB.</p>
+        <div class="shadow-pad">
+          <div class="shadow-grid">
+            <div class="shadow-card" style="box-shadow:var(--naswa-shadow-none)"><span class="lbl">--naswa-shadow-none</span><span class="val">0 0 0 / 0</span></div>
+            <div class="shadow-card" style="box-shadow:var(--naswa-shadow-card)"><span class="lbl">--naswa-shadow-card</span><span class="val">0 1 2 / 6%</span></div>
+            <div class="shadow-card" style="box-shadow:var(--naswa-shadow-tile)"><span class="lbl">--naswa-shadow-tile</span><span class="val">0 2 6 / 8%</span></div>
+            <div class="shadow-card" style="box-shadow:var(--naswa-shadow-elev)"><span class="lbl">--naswa-shadow-elev</span><span class="val">0 8 24 / 12%</span></div>
+            <div class="shadow-card" style="box-shadow:var(--naswa-shadow-modal)"><span class="lbl">--naswa-shadow-modal</span><span class="val">0 24 48 / 22%</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="opacity" class="site-section">
+        <h2 class="site-section__h">Opacity</h2>
+        <div class="opacity-grid">
+          <div class="opacity-card"><div class="swatch" style="opacity:1"></div><span class="tok">opacity / full</span><span class="val">1.00</span></div>
+          <div class="opacity-card"><div class="swatch" style="opacity:0.92"></div><span class="tok">--naswa-opacity-hover</span><span class="val">0.92</span></div>
+          <div class="opacity-card"><div class="swatch" style="opacity:0.65"></div><span class="tok">--naswa-opacity-muted</span><span class="val">0.65</span></div>
+          <div class="opacity-card"><div class="swatch" style="opacity:0.42"></div><span class="tok">--naswa-opacity-disabled</span><span class="val">0.42</span></div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">spacing · 13 stops · 5 radii</div>
+  </div>
+</footer>
+
+<script>
+  const sideLinks = document.querySelectorAll('.site-side__link');
+  const sectionMap = {};
+  sideLinks.forEach(a => { sectionMap[a.getAttribute('href').slice(1)] = a; });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const link = sectionMap[en.target.id];
+      if (!link) return;
+      if (en.isIntersecting) { sideLinks.forEach(l => l.classList.remove('is-active')); link.classList.add('is-active'); }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  document.querySelectorAll('.site-section[id]').forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

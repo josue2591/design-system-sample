@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASWA — National Association of State Workforce Agencies</title>
+<style>
+:root {
+  --naswa-navy:           #1a4e7e;
+  --naswa-navy-deep:      #143f66;
+  --naswa-navy-ink:       #0e2f4d;
+  --naswa-link-blue:      #1d6cb0;
+  --naswa-link-blue-hover:#155188;
+  --naswa-red:            #c62528;
+  --naswa-red-deep:       #a31b1e;
+  --naswa-red-rule:       #c0392b;
+  --naswa-subhead-red:    #b1372e;
+  --naswa-cta-blue:       #1a5a9e;
+  --naswa-cta-blue-hover: #134879;
+  --bg:                   #ffffff;
+  --surface:              #ffffff;
+  --surface-tint:         #f4f6f8;
+  --surface-card:         #e7eaee;
+  --surface-card-strong:  #d9dde2;
+  --surface-event:        #1f5a91;
+  --surface-event-alt:    #2a6fae;
+  --fg:                   #2b2b2b;
+  --fg-strong:            #1c1c1c;
+  --muted:                #6b6f76;
+  --on-navy:              #ffffff;
+  --on-red:               #ffffff;
+  --border:               #d6d9dd;
+  --border-strong:        #b9bdc3;
+  --border-rule:          #c0392b;
+  --divider-faint:        #e5e7ea;
+  --font-display: "Open Sans","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --font-body:    "Open Sans","Segoe UI",Roboto,-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --fs-xxs:11px; --fs-xs:12px; --fs-sm:14px; --fs-base:15px; --fs-md:17px;
+  --fs-lg:20px; --fs-xl:24px; --fs-2xl:30px; --fs-3xl:40px;
+  --fw-regular:400; --fw-medium:600; --fw-bold:700;
+  --tracking-nav:0.08em; --tracking-eyebrow:0.12em;
+  --leading-tight:1.2; --leading-snug:1.35; --leading-body:1.55; --leading-loose:1.7;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:20px;
+  --space-6:24px; --space-8:32px; --space-10:40px; --space-12:48px;
+  --space-16:64px; --space-20:80px; --space-24:96px;
+  --radius-xs:2px; --radius-sm:4px; --radius-md:6px; --radius-pill:999px;
+  --bw-hair:1px; --bw-rule:2px;
+  --shadow-card:0 1px 2px rgba(15,30,55,0.06);
+  --shadow-tile:0 2px 6px rgba(15,30,55,0.08);
+  --shadow-elev:0 8px 24px rgba(15,30,55,0.12);
+  --container-max:1180px; --gutter:24px;
+  --ease-standard:cubic-bezier(0.2,0.7,0.2,1);
+  --duration-fast:120ms; --duration-base:180ms;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: var(--fs-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+a { color: var(--naswa-link-blue); text-decoration: none; transition: color var(--duration-fast) var(--ease-standard); }
+a:hover { color: var(--naswa-link-blue-hover); text-decoration: underline; }
+img, svg { display: block; max-width: 100%; }
+
+/* ============ Top utility band (navy) ============ */
+.topbar {
+  background: var(--naswa-navy);
+  color: var(--on-navy);
+  border-bottom: 1px solid var(--naswa-navy-deep);
+}
+.topbar__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 10px var(--gutter);
+  display: flex; align-items: center; gap: var(--space-4);
+  font-size: var(--fs-xs);
+}
+.topbar__search {
+  flex: 1; max-width: 280px;
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+}
+.topbar__search input {
+  flex: 1; background: transparent; border: 0; outline: 0;
+  color: var(--on-navy); font: inherit;
+}
+.topbar__search input::placeholder { color: rgba(255,255,255,0.55); }
+.topbar__spacer { flex: 1; }
+.pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 14px; border-radius: var(--radius-pill);
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-nav);
+  border: 1px solid transparent; cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.pill--membership {
+  background: transparent; color: var(--on-navy);
+  border-color: rgba(255,255,255,0.4);
+}
+.pill--membership:hover { background: rgba(255,255,255,0.08); }
+.pill--login {
+  background: var(--naswa-red); color: var(--on-red);
+  border-color: var(--naswa-red);
+}
+.pill--login:hover { background: var(--naswa-red-deep); border-color: var(--naswa-red-deep); }
+.topbar__social { display: flex; gap: 6px; }
+.social {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: grid; place-items: center;
+  color: var(--on-navy);
+}
+.social:hover { background: rgba(255,255,255,0.2); }
+.social svg { width: 13px; height: 13px; }
+
+/* ============ Logo + main nav (white band) ============ */
+.masthead {
+  background: var(--surface);
+  border-bottom: 1px solid var(--divider-faint);
+}
+.masthead__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-5) var(--gutter);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center; gap: var(--space-8);
+}
+.lockup { display: flex; align-items: center; gap: var(--space-4); }
+.lockup__mark {
+  width: 86px; height: 86px;
+  border: 2px solid var(--naswa-navy);
+  display: grid; place-items: center;
+  color: var(--naswa-navy);
+  font-family: var(--font-display);
+  line-height: 1;
+}
+.lockup__mark-row1 { font-size: 22px; font-weight: 800; letter-spacing: 0.02em; }
+.lockup__mark-row2 { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: var(--naswa-red); margin-top: 2px; }
+.lockup__name {
+  color: var(--naswa-navy-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: 1.25;
+  max-width: 260px;
+}
+.mainnav { justify-self: end; }
+.mainnav__list {
+  list-style: none; display: flex; gap: var(--space-6); flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.mainnav__link {
+  color: var(--naswa-navy-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-nav);
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+  transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
+}
+.mainnav__link:hover { color: var(--naswa-link-blue); text-decoration: none; border-color: var(--naswa-link-blue); }
+.mainnav__link[aria-current="page"] { color: var(--naswa-link-blue); border-color: var(--naswa-link-blue); }
+
+/* ============ Breadcrumb + page title ============ */
+.crumbs {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-6) var(--gutter) 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+.crumbs a { color: var(--muted); }
+.crumbs a:hover { color: var(--naswa-link-blue); }
+.crumbs__current { color: var(--fg-strong); }
+
+.page-title {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--gutter) var(--space-6);
+}
+.page-title h1 {
+  color: var(--naswa-link-blue);
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-tight);
+  letter-spacing: -0.01em;
+}
+.page-title__lede {
+  max-width: 720px; color: var(--fg);
+  font-size: var(--fs-md); margin-top: var(--space-3);
+  line-height: var(--leading-body);
+}
+
+/* ============ Pill subnav (Library / Learning / Integrity / UI ICON) ============ */
+.subnav {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-10);
+}
+.subnav__list {
+  list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-3);
+}
+.subnav__tab {
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 9px 18px; border-radius: var(--radius-md);
+  font-size: var(--fs-sm); font-weight: var(--fw-bold);
+  letter-spacing: 0.02em;
+  border: 2px solid var(--naswa-cta-blue);
+  color: var(--naswa-cta-blue);
+  background: transparent;
+  transition: background var(--duration-base) var(--ease-standard), color var(--duration-base) var(--ease-standard);
+}
+.subnav__tab:hover { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); text-decoration: none; }
+.subnav__tab[aria-current="page"] {
+  background: var(--naswa-navy);
+  color: var(--on-navy);
+  border-color: var(--naswa-navy);
+}
+
+/* ============ Programs grid (4-up Integrity-style) ============ */
+.section {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter) var(--space-12);
+}
+.section__title {
+  color: var(--naswa-link-blue);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-2);
+}
+.section__sub {
+  color: var(--naswa-subhead-red);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-6);
+}
+.programs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-4);
+}
+.program {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  padding: var(--space-5);
+  display: flex; flex-direction: column; gap: var(--space-3);
+  transition: border-color var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard);
+}
+.program:hover { border-color: var(--naswa-link-blue); box-shadow: var(--shadow-tile); }
+.program__icon {
+  width: 56px; height: 56px;
+  background: var(--naswa-navy);
+  display: grid; place-items: center;
+  color: var(--on-navy);
+}
+.program__icon--red { background: var(--naswa-red); }
+.program__name {
+  color: var(--naswa-navy-ink);
+  font-size: var(--fs-md);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-snug);
+}
+.program__desc { color: var(--muted); font-size: var(--fs-sm); }
+
+/* ============ Tile triplet (EXPLORE / SHARE / FOLLOW) ============ */
+.tinted-band {
+  background: var(--surface-tint);
+  padding: var(--space-12) 0;
+  margin-bottom: var(--space-12);
+}
+.tinted-band .section { padding-bottom: 0; }
+.triplet {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+.tile {
+  background: var(--surface-card);
+  padding: var(--space-6);
+  display: flex; flex-direction: column; gap: var(--space-3);
+}
+.tile__eyebrow {
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-eyebrow);
+  color: var(--naswa-red-rule);
+}
+.tile__title {
+  color: var(--naswa-navy-ink);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+}
+.tile__body { color: var(--fg); font-size: var(--fs-sm); flex: 1; }
+.btn {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  padding: 10px 18px;
+  font-size: var(--fs-sm); font-weight: var(--fw-medium);
+  border-radius: var(--radius-sm);
+  border: 2px solid transparent; cursor: pointer;
+  transition: background var(--duration-base) var(--ease-standard), border-color var(--duration-base) var(--ease-standard);
+  text-decoration: none;
+}
+.btn:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--naswa-link-blue) 40%, transparent);
+  outline-offset: 2px;
+}
+.btn--primary { background: var(--naswa-cta-blue); color: var(--on-navy); border-color: var(--naswa-cta-blue); }
+.btn--primary:hover { background: var(--naswa-cta-blue-hover); border-color: var(--naswa-cta-blue-hover); text-decoration: none; }
+.btn--outline { background: transparent; color: var(--naswa-cta-blue); border-color: var(--naswa-cta-blue); }
+.btn--outline:hover { background: color-mix(in srgb, var(--naswa-cta-blue) 8%, transparent); text-decoration: none; }
+
+/* ============ Two-up: Featured Library + Events peek ============ */
+.two-up {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: var(--space-6);
+}
+.feature-card__eyebrow {
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-eyebrow);
+  color: var(--naswa-red-rule); margin-bottom: var(--space-2);
+}
+.feature-card__title {
+  color: var(--naswa-link-blue);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-3);
+  line-height: var(--leading-snug);
+}
+.feature-card__body { color: var(--fg); font-size: var(--fs-base); margin-bottom: var(--space-4); }
+.feature-list {
+  list-style: none; display: flex; flex-direction: column; gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+.feature-list li {
+  display: grid; grid-template-columns: auto 1fr; gap: var(--space-3);
+  align-items: baseline;
+  border-bottom: 1px solid var(--divider-faint);
+  padding-bottom: var(--space-3);
+}
+.feature-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.feature-list__meta {
+  color: var(--muted); font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-nav);
+  min-width: 92px;
+}
+.feature-list__doc { color: var(--naswa-link-blue); font-weight: var(--fw-medium); font-size: var(--fs-sm); }
+.feature-list__doc:hover { color: var(--naswa-link-blue-hover); }
+
+/* Events peek */
+.events {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.events__head {
+  background: var(--naswa-navy);
+  color: var(--on-navy);
+  padding: var(--space-4) var(--space-5);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.events__title { font-size: var(--fs-md); font-weight: var(--fw-bold); }
+.events__nav { display: flex; gap: 6px; }
+.events__nav button {
+  width: 28px; height: 28px;
+  background: rgba(255,255,255,0.1); color: var(--on-navy);
+  border: 0; border-radius: var(--radius-xs);
+  cursor: pointer; font-size: 14px;
+}
+.events__nav button:hover { background: rgba(255,255,255,0.22); }
+.events__month {
+  text-align: center; padding: var(--space-3) var(--space-4);
+  color: var(--naswa-navy-ink); font-weight: var(--fw-bold);
+  border-bottom: 1px solid var(--divider-faint);
+}
+.events__list { padding: var(--space-2) 0; }
+.event {
+  display: grid; grid-template-columns: 56px 1fr;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--divider-faint);
+  align-items: start;
+}
+.event:last-child { border-bottom: 0; }
+.event__date {
+  background: var(--surface-tint);
+  text-align: center;
+  padding: 6px 0;
+  border-radius: var(--radius-xs);
+}
+.event__day {
+  display: block; color: var(--naswa-link-blue);
+  font-size: var(--fs-xl); font-weight: var(--fw-bold);
+  line-height: 1;
+}
+.event__mo {
+  display: block; color: var(--muted);
+  font-size: var(--fs-xxs); font-weight: var(--fw-bold);
+  text-transform: uppercase; letter-spacing: var(--tracking-nav);
+  margin-top: 4px;
+}
+.event__title {
+  color: var(--fg-strong); font-size: var(--fs-sm);
+  font-weight: var(--fw-bold); line-height: var(--leading-snug);
+  margin-bottom: 4px;
+}
+.event__meta { color: var(--muted); font-size: var(--fs-xs); }
+
+/* ============ Affiliates band ============ */
+.affiliates {
+  border-top: 1px solid var(--divider-faint);
+  padding: var(--space-12) 0 var(--space-10);
+}
+.rule-label {
+  max-width: var(--container-max);
+  margin: 0 auto var(--space-8);
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-4);
+  color: var(--naswa-red-rule);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  text-transform: none;
+}
+.rule-label::before, .rule-label::after {
+  content: ""; height: 1px; background: var(--naswa-red-rule);
+}
+.affiliate-grid {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+}
+.aff-logo {
+  height: 56px;
+  border: 1px solid var(--divider-faint);
+  display: grid; place-items: center;
+  color: var(--naswa-navy-ink);
+  font-weight: var(--fw-bold);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.02em;
+  background: var(--surface);
+  padding: 0 var(--space-3);
+  text-align: center;
+}
+.dots {
+  max-width: var(--container-max);
+  margin: var(--space-6) auto 0;
+  padding: 0 var(--gutter);
+  display: flex; justify-content: center; gap: 8px;
+}
+.dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--border);
+}
+.dots span.active { background: var(--naswa-red-rule); }
+
+/* ============ Footer ============ */
+.footer {
+  background: var(--naswa-navy);
+  color: var(--on-navy);
+  padding: var(--space-16) 0 var(--space-8);
+  margin-top: var(--space-12);
+}
+.footer__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: var(--space-10);
+}
+.footer__brand h4 {
+  color: var(--on-navy);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  margin-bottom: var(--space-3);
+}
+.footer__address {
+  font-size: var(--fs-sm); line-height: var(--leading-body);
+  color: rgba(255,255,255,0.85);
+}
+.footer__address a { color: var(--on-navy); text-decoration: underline; }
+.footer__col h5 {
+  color: var(--on-navy);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-nav);
+  margin-bottom: var(--space-3);
+}
+.footer__col ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-2); }
+.footer__col a {
+  color: rgba(255,255,255,0.82);
+  font-size: var(--fs-sm);
+}
+.footer__col a:hover { color: var(--on-navy); }
+.footer__bottom {
+  max-width: var(--container-max);
+  margin: var(--space-12) auto 0;
+  padding: var(--space-5) var(--gutter) 0;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: var(--fs-xs); color: rgba(255,255,255,0.6);
+}
+.footer__social { display: flex; gap: 8px; }
+.footer__social .social { background: rgba(255,255,255,0.12); }
+
+/* ============ Chat FAB ============ */
+.chat-fab {
+  position: fixed;
+  bottom: 20px; right: 20px;
+  width: 56px; height: 56px;
+  border-radius: var(--radius-pill);
+  background: var(--naswa-red);
+  color: var(--on-red);
+  border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  box-shadow: var(--shadow-elev);
+  z-index: 50;
+  transition: background var(--duration-base) var(--ease-standard);
+}
+.chat-fab:hover { background: var(--naswa-red-deep); }
+.chat-fab svg { width: 24px; height: 24px; }
+
+/* ============ Responsive ============ */
+@media (max-width: 980px) {
+  .masthead__inner { grid-template-columns: 1fr; gap: var(--space-4); }
+  .mainnav { justify-self: start; }
+  .mainnav__list { justify-content: flex-start; }
+  .programs { grid-template-columns: repeat(2, 1fr); }
+  .triplet { grid-template-columns: 1fr; }
+  .two-up { grid-template-columns: 1fr; }
+  .affiliate-grid { grid-template-columns: repeat(3, 1fr); }
+  .footer__inner { grid-template-columns: 1fr; gap: var(--space-6); }
+}
+@media (max-width: 600px) {
+  .topbar__inner { flex-wrap: wrap; gap: var(--space-2); }
+  .topbar__search { max-width: 100%; flex-basis: 100%; }
+  .programs { grid-template-columns: 1fr; }
+  .affiliate-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Top utility band ============ -->
+<div class="topbar" role="banner">
+  <div class="topbar__inner">
+    <div class="topbar__search" role="search">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+      </svg>
+      <input type="search" placeholder="Search naswa.org" aria-label="Search naswa.org" />
+    </div>
+    <div class="topbar__spacer"></div>
+    <a class="pill pill--membership" href="#">Membership</a>
+    <a class="pill pill--login" href="#">Login</a>
+    <div class="topbar__social" aria-label="NASWA on social">
+      <a class="social" href="#" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.55 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.47 3.05 5.47 7.02V22h-4.55v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.37 1.61-2.37 3.27V22H7.77V8z"/></svg>
+      </a>
+      <a class="social" href="#" aria-label="Facebook">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg>
+      </a>
+      <a class="social" href="#" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a class="social" href="#" aria-label="X">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.36 8.41L23 22h-6.79l-5.32-6.95L4.8 22H1.54l7.87-8.99L1 2h6.95l4.81 6.36L18.244 2zm-1.19 18h1.88L7.04 4h-2L17.05 20z"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Masthead + main nav ============ -->
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="lockup" aria-label="NASWA 90 — National Association of State Workforce Agencies">
+      <div class="lockup__mark" role="img" aria-label="NASWA 90 mark">
+        <div>
+          <div class="lockup__mark-row1">NASWA</div>
+          <div class="lockup__mark-row2">90</div>
+        </div>
+      </div>
+      <div class="lockup__name">National Association of State Workforce Agencies</div>
+    </div>
+    <nav class="mainnav" aria-label="Primary">
+      <ul class="mainnav__list">
+        <li><a class="mainnav__link" href="#">About</a></li>
+        <li><a class="mainnav__link" href="#">Policy &amp; Advocacy</a></li>
+        <li><a class="mainnav__link" href="#" aria-current="page">Programs</a></li>
+        <li><a class="mainnav__link" href="#">Partner With Us</a></li>
+        <li><a class="mainnav__link" href="#">Meetings</a></li>
+        <li><a class="mainnav__link" href="#">Resources</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ Breadcrumb + page title ============ -->
+<nav class="crumbs" aria-label="Breadcrumb">
+  <a href="#">Home</a> / <span class="crumbs__current">Programs</span>
+</nav>
+<div class="page-title">
+  <h1>Programs</h1>
+  <p class="page-title__lede">
+    NASWA member programs share state workforce-agency practice, deliver
+    UI integrity tools, and run the interstate networks that move
+    unemployment insurance claims between states.
+  </p>
+</div>
+
+<!-- ============ Pill subnav ============ -->
+<nav class="subnav" aria-label="Program subnavigation">
+  <ul class="subnav__list">
+    <li><a class="subnav__tab" href="#" aria-current="page">All Programs</a></li>
+    <li><a class="subnav__tab" href="#">NASWA Library</a></li>
+    <li><a class="subnav__tab" href="#">NASWA Learning</a></li>
+    <li><a class="subnav__tab" href="#">UI Integrity Center</a></li>
+    <li><a class="subnav__tab" href="#">UI ICON</a></li>
+  </ul>
+</nav>
+
+<!-- ============ Programs grid ============ -->
+<section class="section" aria-label="Member programs">
+  <h2 class="section__title">Member Programs</h2>
+  <p class="section__sub">Don't Reinvent the Wheel!</p>
+  <div class="programs">
+
+    <article class="program">
+      <div class="program__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4z"/><path d="M4 17a3 3 0 0 1 3-3h12"/></svg>
+      </div>
+      <h3 class="program__name">NASWA Library</h3>
+      <p class="program__desc">
+        Member-only repository of state workforce policies, reports,
+        forms, and reusable artifacts shared between agencies.
+      </p>
+      <a class="btn btn--outline" href="#">Visit the Library</a>
+    </article>
+
+    <article class="program">
+      <div class="program__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4 2 9l10 5 10-5-10-5z"/><path d="M2 14l10 5 10-5"/></svg>
+      </div>
+      <h3 class="program__name">NASWA Learning</h3>
+      <p class="program__desc">
+        On-demand and instructor-led training for state agency staff
+        on UI operations, integrity, and workforce program delivery.
+      </p>
+      <a class="btn btn--outline" href="#">Get Started with Learning</a>
+    </article>
+
+    <article class="program">
+      <div class="program__icon program__icon--red" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/></svg>
+      </div>
+      <h3 class="program__name">UI Integrity Center</h3>
+      <p class="program__desc">
+        Centralized state engagement, behavioral insights work, and
+        the Integrity Data Hub fraud-prevention service for UI programs.
+      </p>
+      <a class="btn btn--outline" href="#">Learn About Integrity</a>
+    </article>
+
+    <article class="program">
+      <div class="program__icon" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9z"/></svg>
+      </div>
+      <h3 class="program__name">UI Interstate Connection Network</h3>
+      <p class="program__desc">
+        UI ICON moves wage, claim, and benefit data between every
+        state UI program — the operational backbone of cross-state claims.
+      </p>
+      <a class="btn btn--outline" href="#">Learn About UI ICON</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- ============ EXPLORE / SHARE / FOLLOW triplet ============ -->
+<div class="tinted-band">
+  <section class="section" aria-label="How members engage">
+    <h2 class="section__title">Get the most out of your membership</h2>
+    <p class="section__sub">Three ways to engage</p>
+    <div class="triplet">
+
+      <article class="tile">
+        <div class="tile__eyebrow">Explore</div>
+        <h3 class="tile__title">Find a NASWA committee or affiliate</h3>
+        <p class="tile__body">
+          Connect with the Unemployment Insurance, Veterans, Employment
+          &amp; Training, and Workforce Information committees plus
+          affiliates serving every state and territory.
+        </p>
+        <a class="btn btn--primary" href="#">Browse Committees</a>
+      </article>
+
+      <article class="tile">
+        <div class="tile__eyebrow">Share</div>
+        <h3 class="tile__title">Submit your state's practice</h3>
+        <p class="tile__body">
+          Upload policies, forms, integrity work, and workforce-program
+          artifacts so other state agencies can adapt them instead of
+          rebuilding from scratch.
+        </p>
+        <a class="btn btn--primary" href="#">Submit to the Library</a>
+      </article>
+
+      <article class="tile">
+        <div class="tile__eyebrow">Follow</div>
+        <h3 class="tile__title">Track federal &amp; state updates</h3>
+        <p class="tile__body">
+          Subscribe to NASWA newsletters, federal action alerts, and
+          state-by-state policy updates from the Government Relations team.
+        </p>
+        <a class="btn btn--primary" href="#">Subscribe</a>
+      </article>
+
+    </div>
+  </section>
+</div>
+
+<!-- ============ Featured Library + Events peek ============ -->
+<section class="section" aria-label="Library and upcoming events">
+  <div class="two-up">
+
+    <div class="feature-card">
+      <div class="feature-card__eyebrow">From the NASWA Library</div>
+      <h3 class="feature-card__title">Recently added by member agencies</h3>
+      <p class="feature-card__body">
+        State-contributed materials in unemployment insurance,
+        reemployment, and labor-market information. Member login required.
+      </p>
+      <ul class="feature-list">
+        <li>
+          <span class="feature-list__meta">UI · Policy</span>
+          <a class="feature-list__doc" href="#">Overpayment waiver criteria checklist — adapted across 7 states</a>
+        </li>
+        <li>
+          <span class="feature-list__meta">Integrity</span>
+          <a class="feature-list__doc" href="#">Behavioral-insights claimant-notice templates (Round 4)</a>
+        </li>
+        <li>
+          <span class="feature-list__meta">Reemployment</span>
+          <a class="feature-list__doc" href="#">RESEA program playbook — outreach &amp; engagement</a>
+        </li>
+        <li>
+          <span class="feature-list__meta">LMI</span>
+          <a class="feature-list__doc" href="#">Quarterly labor-market briefing template (Q1 2026)</a>
+        </li>
+        <li>
+          <span class="feature-list__meta">Veterans</span>
+          <a class="feature-list__doc" href="#">Jobs for Veterans State Grants — annual reporting guide</a>
+        </li>
+      </ul>
+      <a class="btn btn--outline" href="#">Open the Library</a>
+    </div>
+
+    <aside class="events" aria-label="Upcoming events">
+      <div class="events__head">
+        <span class="events__title">Upcoming Events</span>
+        <div class="events__nav">
+          <button type="button" aria-label="Previous month">‹</button>
+          <button type="button" aria-label="Next month">›</button>
+        </div>
+      </div>
+      <div class="events__month">June 2026</div>
+      <div class="events__list">
+        <a class="event" href="#">
+          <div class="event__date">
+            <span class="event__day">09</span>
+            <span class="event__mo">Jun</span>
+          </div>
+          <div>
+            <div class="event__title">UI Integrity Center monthly state engagement call</div>
+            <div class="event__meta">Virtual · 2:00 PM ET</div>
+          </div>
+        </a>
+        <a class="event" href="#">
+          <div class="event__date">
+            <span class="event__day">15</span>
+            <span class="event__mo">Jun</span>
+          </div>
+          <div>
+            <div class="event__title">UI ICON technical working group</div>
+            <div class="event__meta">Virtual · 1:00 PM ET</div>
+          </div>
+        </a>
+        <a class="event" href="#">
+          <div class="event__date">
+            <span class="event__day">23</span>
+            <span class="event__mo">Jun</span>
+          </div>
+          <div>
+            <div class="event__title">Workforce Information Committee summer meeting</div>
+            <div class="event__meta">Washington, DC · 2-day</div>
+          </div>
+        </a>
+        <a class="event" href="#">
+          <div class="event__date">
+            <span class="event__day">30</span>
+            <span class="event__mo">Jun</span>
+          </div>
+          <div>
+            <div class="event__title">Veterans Reemployment Conference — registration closes</div>
+            <div class="event__meta">11:59 PM ET</div>
+          </div>
+        </a>
+      </div>
+    </aside>
+
+  </div>
+</section>
+
+<!-- ============ Affiliates band ============ -->
+<section class="affiliates" aria-label="NASWA Affiliates">
+  <div class="rule-label">NASWA Affiliates</div>
+  <div class="affiliate-grid">
+    <div class="aff-logo">NAWB</div>
+    <div class="aff-logo">NAWDP</div>
+    <div class="aff-logo">SETA</div>
+    <div class="aff-logo">NASWA UI Committee</div>
+    <div class="aff-logo">ICESA</div>
+    <div class="aff-logo">NWA</div>
+  </div>
+  <div class="dots" aria-hidden="true">
+    <span class="active"></span><span></span><span></span><span></span>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <h4>NASWA</h4>
+      <p class="footer__address">
+        National Association of State Workforce Agencies<br />
+        444 North Capitol Street NW, Suite 142<br />
+        Washington, DC 20001<br /><br />
+        <a href="mailto:naswa@naswa.org">naswa@naswa.org</a> · <a href="#">Contact Us</a>
+      </p>
+    </div>
+    <div class="footer__col">
+      <h5>Programs</h5>
+      <ul>
+        <li><a href="#">NASWA Library</a></li>
+        <li><a href="#">NASWA Learning</a></li>
+        <li><a href="#">UI Integrity Center</a></li>
+        <li><a href="#">UI ICON</a></li>
+        <li><a href="#">Integrity Road Podcast</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h5>About</h5>
+      <ul>
+        <li><a href="#">About NASWA</a></li>
+        <li><a href="#">Policy &amp; Advocacy</a></li>
+        <li><a href="#">Government Relations</a></li>
+        <li><a href="#">Affiliates</a></li>
+        <li><a href="#">Partner With Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© 2026 National Association of State Workforce Agencies</span>
+    <div class="footer__social">
+      <a class="social" href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8h4.56v14H.22V8zm7.55 0h4.37v1.92h.06c.61-1.15 2.1-2.36 4.33-2.36 4.63 0 5.47 3.05 5.47 7.02V22h-4.55v-6.2c0-1.48-.03-3.38-2.06-3.38-2.06 0-2.37 1.61-2.37 3.27V22H7.77V8z"/></svg></a>
+      <a class="social" href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.77l-.44 2.89h-2.33v6.99A10 10 0 0 0 22 12z"/></svg></a>
+      <a class="social" href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+      <a class="social" href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.36 8.41L23 22h-6.79l-5.32-6.95L4.8 22H1.54l7.87-8.99L1 2h6.95l4.81 6.36L18.244 2zm-1.19 18h1.88L7.04 4h-2L17.05 20z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ Chat FAB ============ -->
+<button class="chat-fab" type="button" aria-label="Open member chat">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M21 12c0 4.4-4 8-9 8-1.4 0-2.7-.3-3.9-.8L3 21l1.5-4.3C3.6 15.4 3 13.8 3 12c0-4.4 4-8 9-8s9 3.6 9 8z"/>
+  </svg>
+</button>
+
+</body>
+</html>

@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Color — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--naswa-space-3); }
+  .swatch {
+    border: var(--naswa-bw-hair) solid var(--naswa-border);
+    background: var(--naswa-surface);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+    font: inherit;
+    color: inherit;
+    display: flex; flex-direction: column;
+    transition: border-color var(--naswa-duration-base) var(--naswa-ease-standard);
+  }
+  .swatch:hover { border-color: var(--naswa-link-blue); }
+  .swatch__chip { aspect-ratio: 4 / 3; border-bottom: var(--naswa-bw-hair) solid var(--naswa-border); position: relative; }
+  .swatch__chip--bordered::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px var(--naswa-border-strong); }
+  .swatch__meta { padding: var(--naswa-space-3) var(--naswa-space-4); }
+  .swatch__name { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-fg-strong); font-weight: var(--naswa-fw-bold); margin-bottom: 2px; word-break: break-all; }
+  .swatch__role { font-size: var(--naswa-fs-xs); color: var(--naswa-muted); margin-bottom: var(--naswa-space-2); line-height: 1.4; }
+  .swatch__vals { display: flex; justify-content: space-between; align-items: center; font-family: var(--naswa-font-mono); font-size: 11px; color: var(--naswa-muted); border-top: var(--naswa-bw-hair) dashed var(--naswa-divider-faint); padding-top: var(--naswa-space-2); }
+  .swatch__hex { color: var(--naswa-fg-strong); text-transform: uppercase; }
+  .swatch__copy { font-size: 10px; opacity: 0.6; }
+
+  .contrast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--naswa-space-3); }
+  .contrast-card { border: var(--naswa-bw-hair) solid var(--naswa-border); }
+  .contrast-card__demo { padding: var(--naswa-space-6); display: flex; flex-direction: column; gap: 6px; }
+  .contrast-card__demo h4 { font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); margin: 0; line-height: 1.2; }
+  .contrast-card__demo p { font-size: var(--naswa-fs-sm); margin: 0; }
+  .contrast-card__meta { padding: var(--naswa-space-3) var(--naswa-space-4); border-top: var(--naswa-bw-hair) solid var(--naswa-border); display: flex; justify-content: space-between; align-items: center; font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); }
+  .contrast-card__pair { color: var(--naswa-muted); }
+  .contrast-card__ratio { color: var(--naswa-fg-strong); font-weight: var(--naswa-fw-bold); }
+  .badge-ratio { display: inline-block; padding: 2px 8px; border-radius: var(--naswa-radius-pill); font-size: 10px; font-family: var(--naswa-font-mono); font-weight: var(--naswa-fw-bold); margin-left: 6px; }
+  .badge-pass { background: color-mix(in srgb, var(--naswa-success) 14%, var(--naswa-surface)); color: var(--naswa-success); border: 1px solid color-mix(in srgb, var(--naswa-success) 30%, transparent); }
+  .badge-aa { background: color-mix(in srgb, var(--naswa-warning) 14%, var(--naswa-surface)); color: var(--naswa-warning); border: 1px solid color-mix(in srgb, var(--naswa-warning) 30%, transparent); }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">01 · color</div>
+    <h1 class="site-page-title">Color</h1>
+    <p class="site-page-lede">26 tokens grouped by role. Click any swatch to copy its hex value. Two reds, by contract: <strong>action red</strong> for member entry points and danger, <strong>editorial red</strong> for the affiliate rule and section subheads. Primary CTAs always use <code class="code-inline">--naswa-cta-blue</code>; red is never repurposed as a generic call-to-action.</p>
+  </header>
+
+  <div class="site-layout">
+
+    <aside class="site-side" aria-label="On this page">
+      <div class="site-side__h">on this page</div>
+      <ul class="site-side__list">
+        <li><a class="site-side__link" href="#brand">Brand core</a></li>
+        <li><a class="site-side__link" href="#surface">Surfaces</a></li>
+        <li><a class="site-side__link" href="#text">Text</a></li>
+        <li><a class="site-side__link" href="#border">Borders &amp; rules</a></li>
+        <li><a class="site-side__link" href="#status">Status</a></li>
+        <li><a class="site-side__link" href="#contrast">Contrast pairs</a></li>
+      </ul>
+    </aside>
+
+    <div>
+
+      <section id="brand" class="site-section">
+        <h2 class="site-section__h">Brand core</h2>
+        <p class="site-section__sub">11 tokens that define NASWA identity: structural navy, link blue, two reds in distinct roles, and the CTA blue used for primary actions.</p>
+        <div class="swatch-grid" id="brand-grid"></div>
+      </section>
+
+      <section id="surface" class="site-section">
+        <h2 class="site-section__h">Surfaces</h2>
+        <p class="site-section__sub">White is the page. <code class="code-inline">--naswa-surface-tint</code> is reserved for alternating sections; <code class="code-inline">--naswa-surface-card</code> is the EXPLORE / SHARE / FOLLOW tile fill.</p>
+        <div class="swatch-grid" id="surface-grid"></div>
+      </section>
+
+      <section id="text" class="site-section">
+        <h2 class="site-section__h">Text</h2>
+        <p class="site-section__sub">Body, emphasis, meta, and the two on-fill values for navy and red bands.</p>
+        <div class="swatch-grid" id="text-grid"></div>
+      </section>
+
+      <section id="border" class="site-section">
+        <h2 class="site-section__h">Borders &amp; rules</h2>
+        <p class="site-section__sub">Hairline is the default. The red <code class="code-inline">--naswa-border-rule</code> is reserved for the "NASWA Affiliates" divider and matching editorial separators.</p>
+        <div class="swatch-grid" id="border-grid"></div>
+      </section>
+
+      <section id="status" class="site-section">
+        <h2 class="site-section__h">Status</h2>
+        <p class="site-section__sub">Success, warning, danger, info. Danger reuses the action red; info reuses link blue.</p>
+        <div class="swatch-grid" id="status-grid"></div>
+      </section>
+
+      <section id="contrast" class="site-section">
+        <h2 class="site-section__h">Contrast pairs</h2>
+        <p class="site-section__sub">All pairs below meet WCAG AA for normal text; pairs marked <strong>AAA</strong> meet 7:1 for body copy.</p>
+        <div class="contrast-grid" id="contrast-grid"></div>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">copied</div>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">color · 26 tokens</div>
+  </div>
+</footer>
+
+<script>
+  const SWATCHES = {
+    brand: [
+      ['--naswa-navy', '#1a4e7e', 'oklch(36% 0.09 244)', 'Top + bottom band, primary navy fields'],
+      ['--naswa-navy-deep', '#143f66', 'oklch(30% 0.08 244)', 'Hover / pressed navy'],
+      ['--naswa-navy-ink', '#0e2f4d', 'oklch(24% 0.07 246)', 'Nav links at rest, prose emphasis on light'],
+      ['--naswa-link-blue', '#1d6cb0', 'oklch(48% 0.13 244)', 'Page titles, link copy, active tab fill'],
+      ['--naswa-link-blue-hover', '#155188', 'oklch(38% 0.10 244)', 'Hovered link state'],
+      ['--naswa-red', '#c62528', 'oklch(52% 0.20 27)', 'Action red — LOGIN pill, danger CTA, footer FAB'],
+      ['--naswa-red-deep', '#a31b1e', 'oklch(44% 0.18 26)', 'Hovered action red'],
+      ['--naswa-red-rule', '#c0392b', 'oklch(53% 0.18 28)', 'Editorial red — "NASWA Affiliates" divider rule'],
+      ['--naswa-subhead-red', '#b1372e', 'oklch(50% 0.16 28)', 'Editorial subheads inside body copy'],
+      ['--naswa-cta-blue', '#1a5a9e', 'oklch(42% 0.12 244)', 'Primary "Visit / Submit / Subscribe" button'],
+      ['--naswa-cta-blue-hover', '#134879', 'oklch(33% 0.09 244)', 'Hovered CTA blue']
+    ],
+    surface: [
+      ['--naswa-bg', '#ffffff', 'oklch(100% 0 0)', 'Page body', true],
+      ['--naswa-surface', '#ffffff', 'oklch(100% 0 0)', 'Card / panel fill', true],
+      ['--naswa-surface-tint', '#f4f6f8', 'oklch(97% 0.005 240)', 'Alternating section bands, table zebras', true],
+      ['--naswa-surface-card', '#e7eaee', 'oklch(93% 0.008 240)', 'EXPLORE / SHARE / FOLLOW tile fill'],
+      ['--naswa-surface-card-strong', '#d9dde2', 'oklch(88% 0.008 240)', 'Active / disabled tile state'],
+      ['--naswa-surface-event', '#1f5a91', 'oklch(42% 0.10 244)', 'Calendar event chips'],
+      ['--naswa-surface-event-alt', '#2a6fae', 'oklch(50% 0.11 244)', 'Alternate calendar chip'],
+      ['--naswa-shell', '#08090d', 'oklch(11% 0.005 260)', 'Deck-mode shell only']
+    ],
+    text: [
+      ['--naswa-fg', '#2b2b2b', 'oklch(28% 0 0)', 'Default body text'],
+      ['--naswa-fg-strong', '#1c1c1c', 'oklch(20% 0 0)', 'Prose emphasis, labels'],
+      ['--naswa-muted', '#6b6f76', 'oklch(52% 0.008 250)', 'Breadcrumb, meta, captions'],
+      ['--naswa-muted-soft', '#9aa0a8', 'oklch(68% 0.010 250)', 'Soft meta / tertiary'],
+      ['--naswa-on-navy', '#ffffff', 'oklch(100% 0 0)', 'Text on navy fill', true],
+      ['--naswa-on-red', '#ffffff', 'oklch(100% 0 0)', 'Text on red fill', true]
+    ],
+    border: [
+      ['--naswa-border', '#d6d9dd', 'oklch(87% 0.005 250)', 'Hairline on every input, table cell, card edge'],
+      ['--naswa-border-strong', '#b9bdc3', 'oklch(78% 0.008 250)', 'Steps up paired with navy header band'],
+      ['--naswa-border-rule', '#c0392b', 'oklch(53% 0.18 28)', '"NASWA Affiliates" divider — 1px red rule'],
+      ['--naswa-divider-faint', '#e5e7ea', 'oklch(92% 0.005 250)', 'Sub-divider inside dense lists']
+    ],
+    status: [
+      ['--naswa-success', '#2f7a3a', 'oklch(48% 0.12 145)', 'Success badge, confirm toast'],
+      ['--naswa-warning', '#c87a17', 'oklch(60% 0.13 70)', 'Caution, non-blocking validation'],
+      ['--naswa-danger', '#c62528', 'oklch(52% 0.20 27)', 'Required-field star, destructive action'],
+      ['--naswa-info', '#1d6cb0', 'oklch(48% 0.13 244)', 'Informational tone (reuses link blue)']
+    ]
+  };
+
+  const CONTRAST = [
+    { fg: '#ffffff', bg: '#1a4e7e', label: 'on-navy / navy', ratio: '8.59', tier: 'aaa' },
+    { fg: '#ffffff', bg: '#c62528', label: 'on-red / action-red', ratio: '5.17', tier: 'aa' },
+    { fg: '#1d6cb0', bg: '#ffffff', label: 'link-blue / surface', ratio: '5.79', tier: 'aa' },
+    { fg: '#0e2f4d', bg: '#ffffff', label: 'navy-ink / surface', ratio: '14.27', tier: 'aaa' },
+    { fg: '#2b2b2b', bg: '#ffffff', label: 'fg / surface (body)', ratio: '13.65', tier: 'aaa' },
+    { fg: '#6b6f76', bg: '#ffffff', label: 'muted / surface', ratio: '4.92', tier: 'aa' },
+    { fg: '#c0392b', bg: '#ffffff', label: 'red-rule / surface', ratio: '5.39', tier: 'aa' },
+    { fg: '#ffffff', bg: '#1a5a9e', label: 'on-navy / cta-blue', ratio: '6.51', tier: 'aa' }
+  ];
+
+  function renderSwatches(groupId) {
+    const host = document.getElementById(groupId + '-grid');
+    SWATCHES[groupId].forEach(([name, hex, oklch, role, bordered]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'swatch';
+      btn.dataset.copy = hex;
+      btn.setAttribute('aria-label', 'Copy hex ' + hex + ' (' + name + ')');
+      btn.innerHTML =
+        '<div class="swatch__chip' + (bordered ? ' swatch__chip--bordered' : '') + '" style="background:' + hex + '"></div>' +
+        '<div class="swatch__meta">' +
+          '<div class="swatch__name">' + name + '</div>' +
+          '<div class="swatch__role">' + role + '</div>' +
+          '<div class="swatch__vals">' +
+            '<span class="swatch__hex">' + hex + '</span>' +
+            '<span class="swatch__copy">click to copy</span>' +
+          '</div>' +
+          '<div class="swatch__vals" style="margin-top:4px;border-top:0;padding-top:0;">' +
+            '<span>' + oklch + '</span>' +
+            '<span></span>' +
+          '</div>' +
+        '</div>';
+      host.appendChild(btn);
+    });
+  }
+  Object.keys(SWATCHES).forEach(renderSwatches);
+
+  // Contrast pairs
+  const ch = document.getElementById('contrast-grid');
+  CONTRAST.forEach(c => {
+    const card = document.createElement('div');
+    card.className = 'contrast-card';
+    card.innerHTML =
+      '<div class="contrast-card__demo" style="background:' + c.bg + ';color:' + c.fg + '">' +
+        '<h4>Workforce policy</h4>' +
+        '<p>Sample body for member-facing surfaces — 14px / 1.55.</p>' +
+      '</div>' +
+      '<div class="contrast-card__meta">' +
+        '<span class="contrast-card__pair">' + c.label + '</span>' +
+        '<span class="contrast-card__ratio">' + c.ratio + ' : 1' +
+          '<span class="badge-ratio ' + (c.tier === 'aaa' ? 'badge-pass' : 'badge-aa') + '">' + c.tier.toUpperCase() + '</span>' +
+        '</span>' +
+      '</div>';
+    ch.appendChild(card);
+  });
+
+  // Copy-to-clipboard + toast
+  const toast = document.getElementById('toast');
+  let toastT;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('is-shown');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => toast.classList.remove('is-shown'), 1400);
+  }
+  document.addEventListener('click', e => {
+    const sw = e.target.closest('[data-copy]');
+    if (!sw) return;
+    const v = sw.dataset.copy;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(v).then(() => showToast('copied ' + v));
+    } else {
+      const t = document.createElement('textarea');
+      t.value = v; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); showToast('copied ' + v); } catch (_) { showToast(v); }
+      document.body.removeChild(t);
+    }
+  });
+
+  // Side-nav active state via IntersectionObserver
+  const sideLinks = document.querySelectorAll('.site-side__link');
+  const sectionMap = {};
+  sideLinks.forEach(a => { sectionMap[a.getAttribute('href').slice(1)] = a; });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const link = sectionMap[en.target.id];
+      if (!link) return;
+      if (en.isIntersecting) {
+        sideLinks.forEach(l => l.classList.remove('is-active'));
+        link.classList.add('is-active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  document.querySelectorAll('.site-section[id]').forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

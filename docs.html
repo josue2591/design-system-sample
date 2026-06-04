@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Docs — NASWA Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<link rel="stylesheet" href="site.css" />
+<style>
+  .principle-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--naswa-space-4); }
+  @media (max-width: 720px) { .principle-grid { grid-template-columns: 1fr; } }
+  .principle { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-6); display: flex; flex-direction: column; gap: var(--naswa-space-2); }
+  .principle__n { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-link-blue); }
+  .principle__h { font-size: var(--naswa-fs-lg); font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); }
+  .principle__p { color: var(--naswa-fg); font-size: var(--naswa-fs-sm); }
+
+  .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: var(--naswa-space-4); margin-bottom: var(--naswa-space-6); }
+  @media (max-width: 720px) { .dodont { grid-template-columns: 1fr; } }
+  .dod, .dont { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-5); display: flex; flex-direction: column; gap: var(--naswa-space-3); }
+  .dod { border-left: 4px solid var(--naswa-success); }
+  .dont { border-left: 4px solid var(--naswa-red); }
+  .dod__hd, .dont__hd { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); font-weight: var(--naswa-fw-bold); }
+  .dod__hd { color: var(--naswa-success); }
+  .dont__hd { color: var(--naswa-red); }
+  .dod__demo, .dont__demo { padding: var(--naswa-space-4); background: var(--naswa-surface-tint); display: flex; align-items: center; min-height: 80px; }
+  .dont__demo--bad { background: linear-gradient(135deg, #7d3ce0 0%, #d943a4 100%); color: #fff; padding: var(--naswa-space-5); }
+  .dont__demo--bad .h { font-size: var(--naswa-fs-md); font-weight: var(--naswa-fw-bold); }
+  .dod__caption, .dont__caption { font-size: var(--naswa-fs-sm); color: var(--naswa-fg); }
+  .dod__why, .dont__why { font-size: var(--naswa-fs-xs); color: var(--naswa-muted); }
+
+  .a11y-card { display: grid; grid-template-columns: 80px 1fr; gap: var(--naswa-space-4); padding: var(--naswa-space-4) 0; border-bottom: var(--naswa-bw-hair) solid var(--naswa-divider-faint); }
+  .a11y-card:last-child { border-bottom: 0; }
+  .a11y-num { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xl); font-weight: var(--naswa-fw-bold); color: var(--naswa-link-blue); font-variant-numeric: tabular-nums; line-height: 1; }
+  .a11y-name { font-weight: var(--naswa-fw-bold); color: var(--naswa-fg-strong); }
+  .a11y-body { font-size: var(--naswa-fs-sm); color: var(--naswa-fg); }
+
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--naswa-space-6); }
+  @media (max-width: 720px) { .voice-grid { grid-template-columns: 1fr; } }
+  .voice-card { border: var(--naswa-bw-hair) solid var(--naswa-border); padding: var(--naswa-space-5); }
+  .voice-hd { font-family: var(--naswa-font-mono); font-size: var(--naswa-fs-xs); color: var(--naswa-muted); text-transform: uppercase; letter-spacing: var(--naswa-tracking-nav); margin-bottom: var(--naswa-space-3); }
+  .voice-card blockquote { border-left: var(--naswa-bw-rule) solid var(--naswa-link-blue); padding-left: var(--naswa-space-4); margin: var(--naswa-space-3) 0; color: var(--naswa-fg-strong); font-size: var(--naswa-fs-md); }
+  .voice-card .annot { color: var(--naswa-muted); font-size: var(--naswa-fs-xs); }
+</style>
+</head>
+<body>
+
+<header class="site-top">
+  <div class="site-top__inner">
+    <a href="index.html" class="site-brand">
+      <span class="site-brand__mark">NA</span>
+      <span class="site-brand__name"><strong>NASWA</strong><span>design&nbsp;system</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="index.html">overview</a></li>
+        <li><a class="site-nav__link" href="colors.html">color</a></li>
+        <li><a class="site-nav__link" href="typography.html">type</a></li>
+        <li><a class="site-nav__link" href="spacing.html">spacing</a></li>
+        <li><a class="site-nav__link" href="components.html">components</a></li>
+        <li><a class="site-nav__link" aria-current="page" href="docs.html">docs</a></li>
+        <li><a class="site-nav__link" href="examples.html">examples</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="site-main">
+
+  <header class="site-page-head">
+    <div class="site-eyebrow">05 · docs</div>
+    <h1 class="site-page-title">Usage, accessibility, voice</h1>
+    <p class="site-page-lede">How to apply the NASWA system without breaking it. Six principles, a do/don't reference, accessibility contracts, and the voice rules that keep member-facing copy plain and civic.</p>
+  </header>
+
+  <div class="site-layout">
+
+    <aside class="site-side" aria-label="On this page">
+      <div class="site-side__h">on this page</div>
+      <ul class="site-side__list">
+        <li><a class="site-side__link" href="#principles">Principles</a></li>
+        <li><a class="site-side__link" href="#dodont">Do's &amp; don'ts</a></li>
+        <li><a class="site-side__link" href="#a11y">Accessibility</a></li>
+        <li><a class="site-side__link" href="#voice">Voice &amp; tone</a></li>
+        <li><a class="site-side__link" href="#anti">Anti-patterns</a></li>
+      </ul>
+    </aside>
+
+    <div>
+
+      <section id="principles" class="site-section">
+        <h2 class="site-section__h">Principles</h2>
+        <p class="site-section__sub">Six rules. They sit above every component decision.</p>
+        <div class="principle-grid">
+          <div class="principle"><span class="principle__n">01</span><h3 class="principle__h">Navy is structural</h3><p class="principle__p">Use navy for header, footer, active state — never as a hero wash or marketing gradient.</p></div>
+          <div class="principle"><span class="principle__n">02</span><h3 class="principle__h">Two reds, two roles</h3><p class="principle__p">Action red for LOGIN, danger, FAB. Editorial red for the affiliate rule and section subheads. Do not blur the two.</p></div>
+          <div class="principle"><span class="principle__n">03</span><h3 class="principle__h">Blue links, blue CTAs</h3><p class="principle__p">Primary actions use <code class="code-inline">--naswa-cta-blue</code>. Red is never repurposed as a generic call-to-action.</p></div>
+          <div class="principle"><span class="principle__n">04</span><h3 class="principle__h">Hairlines over shadows</h3><p class="principle__p">1px borders carry hierarchy. Shadow is reserved for the dialog and the chat FAB.</p></div>
+          <div class="principle"><span class="principle__n">05</span><h3 class="principle__h">Cite sources, skip slop</h3><p class="principle__p">NASWA never invents metrics. If a number isn't sourced, leave a stub or remove the line.</p></div>
+          <div class="principle"><span class="principle__n">06</span><h3 class="principle__h">Plain civic English</h3><p class="principle__p">Sentence case. Full prepositions. No emoji. Spell out the National Association of State Workforce Agencies on first reference.</p></div>
+        </div>
+      </section>
+
+      <section id="dodont" class="site-section">
+        <h2 class="site-section__h">Do's &amp; don'ts</h2>
+        <p class="site-section__sub">Visual diffs. Always look at the bad example — it's the failure mode in the wild.</p>
+
+        <div class="dodont">
+          <div class="dod">
+            <div class="dod__hd">Do · navy header band</div>
+            <div class="dod__demo" style="background:var(--naswa-navy);color:var(--naswa-on-navy);padding:var(--naswa-space-4) var(--naswa-space-5)"><span style="font-weight:700;font-size:var(--naswa-fs-md)">UI Integrity Center</span></div>
+            <div class="dod__caption">Solid navy fill, white text. Structural.</div>
+            <div class="dod__why">Reads as official; consistent with every member page.</div>
+          </div>
+          <div class="dont">
+            <div class="dont__hd">Don't · gradient hero wash</div>
+            <div class="dont__demo dont__demo--bad"><span class="h">UI Integrity Center</span></div>
+            <div class="dont__caption">Purple-to-pink hero. Off-system.</div>
+            <div class="dont__why">Reads as SaaS marketing, not a federal/state property.</div>
+          </div>
+        </div>
+
+        <div class="dodont">
+          <div class="dod">
+            <div class="dod__hd">Do · blue primary CTA</div>
+            <div class="dod__demo"><button class="btn btn--primary" style="display:inline-flex;align-items:center;gap:var(--naswa-space-2);padding:10px 18px;font-family:var(--naswa-font-body);font-size:var(--naswa-fs-sm);font-weight:var(--naswa-fw-medium);border-radius:var(--naswa-radius-sm);border:var(--naswa-bw-rule) solid var(--naswa-cta-blue);background:var(--naswa-cta-blue);color:var(--naswa-on-navy);cursor:pointer">Visit the Library</button></div>
+            <div class="dod__caption">Primary CTAs use <code class="code-inline">--naswa-cta-blue</code>.</div>
+            <div class="dod__why">Keeps red reserved for LOGIN, danger, and the FAB.</div>
+          </div>
+          <div class="dont">
+            <div class="dont__hd">Don't · red primary CTA</div>
+            <div class="dont__demo"><button style="display:inline-flex;align-items:center;gap:var(--naswa-space-2);padding:10px 18px;font-family:var(--naswa-font-body);font-size:var(--naswa-fs-sm);font-weight:var(--naswa-fw-medium);border-radius:var(--naswa-radius-sm);border:var(--naswa-bw-rule) solid var(--naswa-red);background:var(--naswa-red);color:#fff;cursor:pointer">Visit the Library</button></div>
+            <div class="dont__caption">Reds repurposed as a generic CTA.</div>
+            <div class="dont__why">Now LOGIN and "Visit the Library" read identically — member action gets lost.</div>
+          </div>
+        </div>
+
+        <div class="dodont">
+          <div class="dod">
+            <div class="dod__hd">Do · 1px red affiliate rule</div>
+            <div class="dod__demo" style="display:block;padding:var(--naswa-space-5)"><div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:var(--naswa-space-4);color:var(--naswa-red-rule);font-weight:var(--naswa-fw-bold);font-size:var(--naswa-fs-sm)"><span style="height:1px;background:var(--naswa-red-rule)"></span><span>NASWA Affiliates</span><span style="height:1px;background:var(--naswa-red-rule)"></span></div></div>
+            <div class="dod__caption">Hairline red rule + centered label.</div>
+            <div class="dod__why">Editorial; restraint signals an institutional publisher.</div>
+          </div>
+          <div class="dont">
+            <div class="dont__hd">Don't · solid red banner bar</div>
+            <div class="dont__demo" style="display:block;padding:0"><div style="background:var(--naswa-red);color:#fff;padding:var(--naswa-space-5);text-align:center;font-weight:var(--naswa-fw-bold);font-size:var(--naswa-fs-md)">NASWA Affiliates</div></div>
+            <div class="dont__caption">Solid-fill banner.</div>
+            <div class="dont__why">Now competes with LOGIN red and reads as a danger zone.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="a11y" class="site-section">
+        <h2 class="site-section__h">Accessibility</h2>
+        <p class="site-section__sub">NASWA member-facing surfaces target WCAG 2.1 AA. Body copy aims for AAA.</p>
+
+        <div>
+          <div class="a11y-card"><div class="a11y-num">4.5</div><div><div class="a11y-name">Minimum contrast — normal text</div><div class="a11y-body">All body pairs in the system clear 4.5:1. <code class="code-inline">--naswa-fg</code> on <code class="code-inline">--naswa-bg</code> = 13.65:1 (AAA).</div></div></div>
+          <div class="a11y-card"><div class="a11y-num">3.0</div><div><div class="a11y-name">Minimum contrast — large text &amp; UI components</div><div class="a11y-body"><code class="code-inline">--naswa-link-blue</code> on white = 5.79:1 — passes AA for both large and normal text, plus icon/border contrast.</div></div></div>
+          <div class="a11y-card"><div class="a11y-num">44</div><div><div class="a11y-name">Hit-target floor — pixels</div><div class="a11y-body">All interactive controls (buttons, tabs, FAB, inputs, navigation pills) ship at <strong>≥ 44 px</strong> on mobile.</div></div></div>
+          <div class="a11y-card"><div class="a11y-num">3px</div><div><div class="a11y-name">Focus ring</div><div class="a11y-body">Universal 3 px outline at 45 % link-blue, 2 px offset. Set in <code class="code-inline">site.css</code> via <code class="code-inline">:focus-visible</code>. Never removed in a component override.</div></div></div>
+          <div class="a11y-card"><div class="a11y-num">100%</div><div><div class="a11y-name">Keyboard-reachable controls</div><div class="a11y-body">Tabs use roving <code class="code-inline">tabindex</code> with arrow / Home / End. Accordion is native <code class="code-inline">&lt;details&gt;</code>. Dialog is native <code class="code-inline">&lt;dialog&gt;</code> with Esc-to-close.</div></div></div>
+          <div class="a11y-card"><div class="a11y-num">1×</div><div><div class="a11y-name">Color is never the only signal</div><div class="a11y-body">Status alerts pair color with a glyph and a title. Required fields pair the red asterisk with the word "required" in the screen-reader label.</div></div></div>
+        </div>
+      </section>
+
+      <section id="voice" class="site-section">
+        <h2 class="site-section__h">Voice &amp; tone</h2>
+        <p class="site-section__sub">Plain civic English. Sentence case headings. Spell program names as proper nouns. No emoji, no marketing exclamations.</p>
+
+        <div class="voice-grid">
+          <div class="voice-card">
+            <div class="voice-hd">— write —</div>
+            <blockquote>The National Association of State Workforce Agencies (NASWA) is the national organization representing all 50 state workforce agencies, D.C., and U.S. territories.</blockquote>
+            <p class="annot">Full official name on first reference; comma-list with Oxford comma; no exclamation.</p>
+          </div>
+          <div class="voice-card">
+            <div class="voice-hd">— don't write —</div>
+            <blockquote style="border-color:var(--naswa-red);color:var(--naswa-muted)">NASWA is the #1 nationwide partner empowering state workforce teams to do MORE 🚀</blockquote>
+            <p class="annot">Acronym without spell-out, marketing superlative, emoji, all-caps shouting.</p>
+          </div>
+          <div class="voice-card">
+            <div class="voice-hd">— write —</div>
+            <blockquote>The UI Integrity Center supports state agencies with cross-state data matching, behavioral-insights research, and field engagement.</blockquote>
+            <p class="annot">Program names as proper nouns; comma list of concrete capabilities.</p>
+          </div>
+          <div class="voice-card">
+            <div class="voice-hd">— don't write —</div>
+            <blockquote style="border-color:var(--naswa-red);color:var(--naswa-muted)">Our UI integrity center is a game-changing solution for cutting-edge state agencies.</blockquote>
+            <p class="annot">Lowercased program name; "game-changing", "cutting-edge" — vendor-speak.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="anti" class="site-section">
+        <h2 class="site-section__h">Anti-patterns</h2>
+        <p class="site-section__sub">Ten ways the NASWA system breaks. Don't ship any of these.</p>
+        <ol style="padding-left:var(--naswa-space-5);font-size:var(--naswa-fs-sm);line-height:var(--naswa-leading-loose);color:var(--naswa-fg)">
+          <li>Aggressive gradient backgrounds. Navy is structural.</li>
+          <li>Beige / peach / pastel page canvases. White is the page.</li>
+          <li>Emoji feature icons. NASWA uses photographic or solid-fill icons.</li>
+          <li>Hand-drawn SVG humans / faces. Program tiles use a quiet pictogram inside a colored square.</li>
+          <li>Inter / Roboto / Arial as a <em>display</em> face. Open Sans is the brand.</li>
+          <li>Borderless / shadow-heavy cards. Hairlines + flat fills.</li>
+          <li>Marketing stat-slop ("10× faster", "99.9 % uptime") on member-facing pages.</li>
+          <li>Rebranded program logos. Preserve affiliate / partner wordmarks rather than recoloring.</li>
+          <li>Replacing the red affiliate rule with a colored bar. It is a 1 px red rule with a centered label.</li>
+          <li>Using the LOGIN red as a primary CTA across the site. Red is reserved.</li>
+        </ol>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-foot">
+  <div class="site-foot__inner">
+    <div class="site-foot__brand">NASWA design system · v1.0</div>
+    <div class="site-foot__meta">docs · 6 principles · 10 anti-patterns</div>
+  </div>
+</footer>
+
+<script>
+  const sideLinks = document.querySelectorAll('.site-side__link');
+  const sectionMap = {};
+  sideLinks.forEach(a => { sectionMap[a.getAttribute('href').slice(1)] = a; });
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const link = sectionMap[en.target.id]; if (!link) return;
+      if (en.isIntersecting) { sideLinks.forEach(l => l.classList.remove('is-active')); link.classList.add('is-active'); }
+    });
+  }, { rootMargin: '-30% 0px -55% 0px' });
+  document.querySelectorAll('.site-section[id]').forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

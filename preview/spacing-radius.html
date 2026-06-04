@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Spacing · Radius — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; max-width: 900px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+    .demo { background: var(--surface-card); height: 80px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--fg-strong); border: 1px solid var(--border); }
+    .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .meta b { color: var(--fg-strong); font-family: var(--font-mono); font-size: 13px; font-weight: var(--fw-bold); display: block; }
+  </style>
+</head>
+<body>
+  <h1>Spacing · Radius</h1>
+  <p class="lede">NASWA stays low on roundness. Form fields and tile cards: 2px. Default button: 4px. Program pill tabs: 6px. Pills (MEMBERSHIP, LOGIN, footer FAB): 999px. Hero cards never exceed 8px.</p>
+
+  <div class="grid">
+    <div>
+      <div class="demo" style="border-radius: var(--radius-none);">0</div>
+      <div class="meta"><b>--radius-none</b>Decorative rules, dividers</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius: var(--radius-xs);">2px</div>
+      <div class="meta"><b>--radius-xs</b>Form fields, tiles, event chips</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius: var(--radius-sm);">4px</div>
+      <div class="meta"><b>--radius-sm</b>Default button</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius: var(--radius-md);">6px</div>
+      <div class="meta"><b>--radius-md</b>Program pill tabs</div>
+    </div>
+    <div>
+      <div class="demo" style="border-radius: var(--radius-pill);">pill</div>
+      <div class="meta"><b>--radius-pill</b>MEMBERSHIP / LOGIN / FAB</div>
+    </div>
+  </div>
+</body>
+</html>

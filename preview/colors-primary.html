@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Colors · Brand Core — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; }
+    h1 { margin-bottom: 4px; }
+    .lede { color: var(--muted); margin-bottom: 32px; max-width: 60ch; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .sw { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--surface); }
+    .sw__chip { height: 96px; }
+    .sw__meta { padding: 12px 14px; font-size: var(--fs-sm); }
+    .sw__name { font-weight: var(--fw-bold); color: var(--fg-strong); }
+    .sw__hex { font-family: var(--font-mono); color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .sw__role { color: var(--muted); font-size: 12px; margin-top: 6px; line-height: 1.4; }
+  </style>
+</head>
+<body>
+  <h1>Colors · Brand core</h1>
+  <p class="lede">Sampled directly from naswa.org page captures. Two reds — one for member actions (LOGIN, FAB, danger), one for editorial divisions (affiliate rule, in-body subheads). Two blues — saturated link-blue for titles and primary CTAs, structural navy for header and footer bands.</p>
+
+  <div class="grid">
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-navy)"></div><div class="sw__meta"><div class="sw__name">--naswa-navy</div><div class="sw__hex">#1a4e7e</div><div class="sw__role">Top + bottom header bands</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-navy-deep)"></div><div class="sw__meta"><div class="sw__name">--naswa-navy-deep</div><div class="sw__hex">#143f66</div><div class="sw__role">Hover / pressed navy</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-navy-ink)"></div><div class="sw__meta"><div class="sw__name">--naswa-navy-ink</div><div class="sw__hex">#0e2f4d</div><div class="sw__role">Nav link rest, prose emphasis</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-link-blue)"></div><div class="sw__meta"><div class="sw__name">--naswa-link-blue</div><div class="sw__hex">#1d6cb0</div><div class="sw__role">Page titles, links, active tab</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-link-blue-hover)"></div><div class="sw__meta"><div class="sw__name">--naswa-link-blue-hover</div><div class="sw__hex">#155188</div><div class="sw__role">Hovered links</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-cta-blue)"></div><div class="sw__meta"><div class="sw__name">--naswa-cta-blue</div><div class="sw__hex">#1a5a9e</div><div class="sw__role">Primary CTAs (Visit / Submit / Subscribe)</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-red)"></div><div class="sw__meta"><div class="sw__name">--naswa-red</div><div class="sw__hex">#c62528</div><div class="sw__role">LOGIN pill, footer FAB, danger</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-red-deep)"></div><div class="sw__meta"><div class="sw__name">--naswa-red-deep</div><div class="sw__hex">#a31b1e</div><div class="sw__role">Hovered red</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-red-rule)"></div><div class="sw__meta"><div class="sw__name">--naswa-red-rule</div><div class="sw__hex">#c0392b</div><div class="sw__role">"NASWA Affiliates" divider, eyebrow</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background: var(--naswa-subhead-red)"></div><div class="sw__meta"><div class="sw__name">--naswa-subhead-red</div><div class="sw__hex">#b1372e</div><div class="sw__role">Editorial subheads inside body</div></div></div>
+  </div>
+</body>
+</html>

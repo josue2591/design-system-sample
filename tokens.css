@@ -1,0 +1,140 @@
+/* ============================================================
+   NASWA Design System — tokens.css
+   Canonical token export. Source: naswa.org screenshot captures
+   (login, library, learning, events calendar, integrity center,
+   UI ICON, partner-with-us, government-relations, contact-us,
+   affiliates, constant-contact newsletter masthead).
+   Every value below is traceable to colors_and_type.css.
+   ============================================================ */
+
+:root {
+  /* ---- Brand core ------------------------------------------- */
+  --naswa-navy:            #1a4e7e;
+  --naswa-navy-deep:       #143f66;
+  --naswa-navy-ink:        #0e2f4d;
+  --naswa-link-blue:       #1d6cb0;
+  --naswa-link-blue-hover: #155188;
+  --naswa-red:             #c62528;
+  --naswa-red-deep:        #a31b1e;
+  --naswa-red-rule:        #c0392b;
+  --naswa-subhead-red:     #b1372e;
+  --naswa-cta-blue:        #1a5a9e;
+  --naswa-cta-blue-hover:  #134879;
+
+  /* ---- Surfaces --------------------------------------------- */
+  --naswa-bg:              #ffffff;
+  --naswa-surface:         #ffffff;
+  --naswa-surface-tint:    #f4f6f8;
+  --naswa-surface-card:    #e7eaee;
+  --naswa-surface-card-strong: #d9dde2;
+  --naswa-surface-event:   #1f5a91;
+  --naswa-surface-event-alt: #2a6fae;
+  --naswa-shell:           #08090d;
+
+  /* ---- Text ------------------------------------------------- */
+  --naswa-fg:              #2b2b2b;
+  --naswa-fg-strong:       #1c1c1c;
+  --naswa-muted:           #6b6f76;
+  --naswa-muted-soft:      #9aa0a8;
+  --naswa-on-navy:         #ffffff;
+  --naswa-on-red:          #ffffff;
+
+  /* ---- Borders / rules -------------------------------------- */
+  --naswa-border:          #d6d9dd;
+  --naswa-border-strong:   #b9bdc3;
+  --naswa-border-rule:     #c0392b;
+  --naswa-divider-faint:   #e5e7ea;
+
+  /* ---- Status ----------------------------------------------- */
+  --naswa-success:         #2f7a3a;
+  --naswa-warning:         #c87a17;
+  --naswa-danger:          #c62528;
+  --naswa-info:            #1d6cb0;
+
+  /* ---- Type stacks ------------------------------------------ */
+  --naswa-font-display: "Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --naswa-font-body:    "Open Sans", "Segoe UI", Roboto, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --naswa-font-mono:    "JetBrains Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* ---- Type scale (px) -------------------------------------- */
+  --naswa-fs-xxs:  11px;   /* tile eyebrow, footer microtext */
+  --naswa-fs-xs:   12px;   /* nav uppercase, calendar weekday */
+  --naswa-fs-sm:   14px;   /* secondary body, button text */
+  --naswa-fs-base: 15px;   /* default body */
+  --naswa-fs-md:   17px;   /* lead paragraph */
+  --naswa-fs-lg:   20px;   /* card title, program subhead */
+  --naswa-fs-xl:   24px;   /* in-page section heading */
+  --naswa-fs-2xl:  30px;   /* page title */
+  --naswa-fs-3xl:  40px;   /* newsletter masthead lockup */
+  --naswa-fs-4xl:  56px;   /* editorial display (reserved) */
+
+  /* ---- Weights ---------------------------------------------- */
+  --naswa-fw-regular: 400;
+  --naswa-fw-medium:  600;
+  --naswa-fw-bold:    700;
+  --naswa-fw-heavy:   800;
+
+  /* ---- Tracking / leading ----------------------------------- */
+  --naswa-tracking-nav:     0.08em;
+  --naswa-tracking-eyebrow: 0.12em;
+  --naswa-leading-tight:    1.2;
+  --naswa-leading-snug:     1.35;
+  --naswa-leading-body:     1.55;
+  --naswa-leading-loose:    1.7;
+
+  /* ---- Spacing scale (4px base) ----------------------------- */
+  --naswa-space-0:   0;
+  --naswa-space-1:   4px;
+  --naswa-space-2:   8px;
+  --naswa-space-3:   12px;
+  --naswa-space-4:   16px;
+  --naswa-space-5:   20px;
+  --naswa-space-6:   24px;
+  --naswa-space-8:   32px;
+  --naswa-space-10:  40px;
+  --naswa-space-12:  48px;
+  --naswa-space-16:  64px;
+  --naswa-space-20:  80px;
+  --naswa-space-24:  96px;
+
+  /* ---- Radius ----------------------------------------------- */
+  --naswa-radius-none: 0;
+  --naswa-radius-xs:   2px;
+  --naswa-radius-sm:   4px;
+  --naswa-radius-md:   6px;
+  --naswa-radius-pill: 999px;
+
+  /* ---- Border weights --------------------------------------- */
+  --naswa-bw-hair:  1px;
+  --naswa-bw-rule:  2px;
+  --naswa-bw-thick: 3px;
+
+  /* ---- Shadows ---------------------------------------------- */
+  --naswa-shadow-none:  0 0 0 rgba(0,0,0,0);
+  --naswa-shadow-card:  0 1px 2px rgba(15, 30, 55, 0.06);
+  --naswa-shadow-tile:  0 2px 6px rgba(15, 30, 55, 0.08);
+  --naswa-shadow-elev:  0 8px 24px rgba(15, 30, 55, 0.12);
+  --naswa-shadow-modal: 0 24px 48px rgba(15, 30, 55, 0.22);
+
+  /* ---- Opacity ---------------------------------------------- */
+  --naswa-opacity-disabled: 0.42;
+  --naswa-opacity-muted:    0.65;
+  --naswa-opacity-hover:    0.92;
+
+  /* ---- Layout ----------------------------------------------- */
+  --naswa-container-max:    1180px;
+  --naswa-container-narrow: 820px;
+  --naswa-gutter:           24px;
+
+  /* ---- Breakpoints ------------------------------------------ */
+  --naswa-bp-mobile: 480px;
+  --naswa-bp-tablet: 720px;
+  --naswa-bp-laptop: 960px;
+  --naswa-bp-desktop: 1180px;
+
+  /* ---- Motion ----------------------------------------------- */
+  --naswa-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --naswa-duration-fast: 120ms;
+  --naswa-duration-base: 180ms;
+  --naswa-duration-slow: 280ms;
+}

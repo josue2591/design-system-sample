@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Colors · Theme (light) — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    section { margin-bottom: 40px; }
+    h2 { font-size: var(--fs-lg); margin-bottom: 12px; }
+    .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .sw { border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; }
+    .sw__chip { height: 72px; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; }
+    .sw__meta { padding: 10px 12px; font-size: var(--fs-sm); background: var(--surface); }
+    .sw__name { font-weight: var(--fw-bold); color: var(--fg-strong); }
+    .sw__hex { font-family: var(--font-mono); color: var(--muted); font-size: 11px; }
+    .demo { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 20px; }
+    .demo p { color: var(--fg); margin: 0 0 8px; }
+    .demo .muted { color: var(--muted); }
+    .demo .strong { color: var(--fg-strong); font-weight: var(--fw-bold); }
+    .demo a { color: var(--naswa-link-blue); }
+    .status { display: inline-flex; gap: 8px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: var(--fw-bold); color: white; }
+  </style>
+</head>
+<body>
+  <h1>Colors · Theme — light</h1>
+  <p class="lede">The single shipped theme. NASWA does not ship dark mode in its public surfaces; navy is structural, not a background mode. Member/portal-side products may layer a dark variant later.</p>
+
+  <section>
+    <h2>Surfaces</h2>
+    <div class="row">
+      <div class="sw"><div class="sw__chip" style="background: var(--bg); color: var(--muted); border-bottom: 1px solid var(--border);">page</div><div class="sw__meta"><div class="sw__name">--bg</div><div class="sw__hex">#ffffff</div></div></div>
+      <div class="sw"><div class="sw__chip" style="background: var(--surface-tint); color: var(--muted);">tint band</div><div class="sw__meta"><div class="sw__name">--surface-tint</div><div class="sw__hex">#f4f6f8</div></div></div>
+      <div class="sw"><div class="sw__chip" style="background: var(--surface-card); color: var(--muted);">tile</div><div class="sw__meta"><div class="sw__name">--surface-card</div><div class="sw__hex">#e7eaee</div></div></div>
+      <div class="sw"><div class="sw__chip" style="background: var(--surface-card-strong); color: var(--muted);">tile strong</div><div class="sw__meta"><div class="sw__name">--surface-card-strong</div><div class="sw__hex">#d9dde2</div></div></div>
+      <div class="sw"><div class="sw__chip" style="background: var(--surface-event); color: var(--on-navy);">event chip</div><div class="sw__meta"><div class="sw__name">--surface-event</div><div class="sw__hex">#1f5a91</div></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Text on white</h2>
+    <div class="demo">
+      <p class="strong">Strong prose · fg-strong (#1c1c1c)</p>
+      <p>Default body · fg (#2b2b2b). The Library, in partnership with USDOL, is a managed collection of research, insights, analysis, promising practices, and lessons learned to support workforce system operations.</p>
+      <p class="muted">Muted meta · muted (#6b6f76) · Home / Library</p>
+      <p><a href="#">Link copy uses --naswa-link-blue and reveals an underline on hover.</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Status</h2>
+    <div class="demo status">
+      <span class="pill" style="background: var(--success);">SUCCESS</span>
+      <span class="pill" style="background: var(--warning);">WARNING</span>
+      <span class="pill" style="background: var(--danger);">DANGER</span>
+      <span class="pill" style="background: var(--info);">INFO</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Brand bands (in context)</h2>
+    <div style="border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden;">
+      <div style="background: var(--naswa-navy); color: var(--on-navy); padding: 12px 20px; display: flex; justify-content: space-between; font-size: 12px; font-weight: var(--fw-bold); letter-spacing: 0.08em;">
+        <span>NASWA</span>
+        <span>SEARCH · MEMBERSHIP · LOGIN · in · f · ig · 𝕏</span>
+      </div>
+      <div style="padding: 24px; background: var(--bg);">
+        <div style="font-size: 12px; color: var(--muted);">Home / Library</div>
+        <h1 style="margin-top: 6px;">Library</h1>
+        <p style="margin: 0; color: var(--fg);">The Library, in partnership with USDOL, is a managed collection of research, insights, analysis, promising practices, and lessons learned to support workforce system operations.</p>
+      </div>
+      <div style="background: var(--naswa-navy); color: var(--on-navy); padding: 16px 20px; text-align: center; font-size: 12px;">
+        National Association of State Workforce Agencies · 444 North Capitol Street, NW · Washington, DC 20001
+      </div>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Components · Buttons — NASWA</title>
+  <link rel="stylesheet" href="../colors_and_type.css" />
+  <style>
+    body { padding: 32px; max-width: 980px; }
+    .lede { color: var(--muted); max-width: 60ch; margin-bottom: 32px; }
+    section { margin-bottom: 36px; border-top: 1px solid var(--divider-faint); padding-top: 20px; }
+    h2 { font-size: var(--fs-lg); color: var(--fg-strong); margin-bottom: 6px; }
+    .group { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .note { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .navy { background: var(--naswa-navy); padding: 16px 20px; border-radius: 4px; display: flex; justify-content: flex-end; gap: 8px; align-items: center; }
+    .navy .pill { padding: 8px 16px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+    .navy .pill--white { background: white; color: var(--naswa-navy); }
+    .navy .pill--red { background: var(--naswa-red); color: white; }
+  </style>
+</head>
+<body>
+  <h1>Components · Buttons</h1>
+  <p class="lede">Three core types: primary navy-blue, outlined navy-blue, and member-action red. All three tokens align with the captured Library / Learning / Contact Us surfaces. Pills are reserved for the navy top utility bar.</p>
+
+  <section>
+    <h2>Primary (Visit / Submit / Subscribe)</h2>
+    <p class="note">Used in the EXPLORE/SHARE/FOLLOW tile triplet and beneath form fields.</p>
+    <div class="group">
+      <button class="btn btn--primary">Visit the Library</button>
+      <button class="btn btn--primary">Submit</button>
+      <button class="btn btn--primary">Subscribe</button>
+      <button class="btn btn--primary" disabled style="opacity: .5; cursor: not-allowed;">Disabled</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Outline (program subnav, secondary action)</h2>
+    <p class="note">Inactive pill tab on Library / Learning / Integrity Center.</p>
+    <div class="group">
+      <button class="btn btn--outline">Learning Paths</button>
+      <button class="btn btn--outline">Course Delivery</button>
+      <button class="btn btn--outline">Resources</button>
+      <button class="btn btn--outline">Instructors</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Danger / member action</h2>
+    <p class="note">LOGIN pill in the navy utility bar; cancellation / delete confirmation surfaces.</p>
+    <div class="group">
+      <button class="btn btn--danger">Log out</button>
+      <button class="btn btn--danger btn--pill">LOGIN</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Ghost / tertiary</h2>
+    <p class="note">Calendar control row (Today, Month, Week, Day, List).</p>
+    <div class="group">
+      <button class="btn btn--ghost">Today</button>
+      <button class="btn btn--ghost">Month</button>
+      <button class="btn btn--ghost">Week</button>
+      <button class="btn btn--ghost">Day</button>
+      <button class="btn btn--ghost">List</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Navy utility-bar pills (in context)</h2>
+    <div class="navy">
+      <span class="pill pill--white">MEMBERSHIP</span>
+      <span class="pill pill--red">LOGIN</span>
+    </div>
+  </section>
+</body>
+</html>
